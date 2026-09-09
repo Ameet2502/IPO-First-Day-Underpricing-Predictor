@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/s1_filings/
+data/raw/s1_text.jsonl
+
+# superseded report exports + raw live-run dumps kept for reference only;
+# see archive/README.md
+archive/
