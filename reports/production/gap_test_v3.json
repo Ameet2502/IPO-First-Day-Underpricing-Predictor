@@ -1,0 +1,645 @@
+{
+ "frozen_sha256": "b3bb5a3cdcbb67b3127e81a3884ede9f63dc256e2da57f5c10efdcc351cde22a",
+ "verdict": "PASS",
+ "n": 67,
+ "r2": 0.158486100806297,
+ "r2_ci95": [
+  -0.11493126264917287,
+  0.33863541518154205
+ ],
+ "spearman": 0.49691785058623994,
+ "p_one_sided": 9.456765763775395e-06,
+ "mae": 0.19823570634039192,
+ "mae_benchmark": 0.20403234961609854,
+ "bias": -0.07066772177287246,
+ "coverage": 0.8955223880597015,
+ "mean_actual": 0.1747312439992059,
+ "mean_market_level": 0.21310088165694574,
+ "by_position": {
+  "above": {
+   "n": 12,
+   "actual": 0.36768501287184147,
+   "forecast": 0.48904080245409354
+  },
+  "below": {
+   "n": 4,
+   "actual": -0.004291666666666694,
+   "forecast": 0.021339762882968176
+  },
+  "within": {
+   "n": 51,
+   "actual": 0.14337136980688953,
+   "forecast": 0.20564474560290702
+  }
+ },
+ "also": {
+  "v3 trained only on deals before 15 Aug 2025": {
+   "n": 67,
+   "r2": 0.05770960028045469,
+   "r2_ci95": [
+    -0.38465425138822523,
+    0.31442639103772735
+   ],
+   "spearman": 0.49238509976962347,
+   "p_one_sided": 1.1564250088842935e-05,
+   "mae": 0.20569301845699245,
+   "mae_benchmark": 0.20403234961609854
+  },
+  "straight line alone": {
+   "n": 67,
+   "r2": -0.20843671804309127,
+   "r2_ci95": [
+    -0.8544127207069573,
+    0.1459516043405974
+   ],
+   "spearman": 0.5062110597484238,
+   "p_one_sided": 6.2040780266811044e-06,
+   "mae": 0.24670167986496588,
+   "mae_benchmark": 0.20403234961609854
+  },
+  "history rule alone": {
+   "n": 67,
+   "r2": 0.1509954640755029,
+   "r2_ci95": [
+    -0.14931237409501255,
+    0.34404330128351285
+   ],
+   "spearman": 0.26461538147271874,
+   "p_one_sided": 0.015234381117863346,
+   "mae": 0.193948911575323,
+   "mae_benchmark": 0.20403234961609854
+  },
+  "curve alone": {
+   "n": 67,
+   "r2": -0.13709923823010017,
+   "r2_ci95": [
+    -0.8586420863177435,
+    0.2753239061983452
+   ],
+   "spearman": 0.47930945385628443,
+   "p_one_sided": 2.0340069287089705e-05,
+   "mae": 0.2232739739821465,
+   "mae_benchmark": 0.20403234961609854
+  },
+  "using each deal's last range instead of its first": {
+   "n": 67,
+   "r2": 0.17347782685045876,
+   "r2_ci95": [
+    -0.0830879793944714,
+    0.3459062039179821
+   ],
+   "spearman": 0.4727035906904165,
+   "p_one_sided": 2.682277507016466e-05,
+   "mae": 0.19381617773190266,
+   "mae_benchmark": 0.20403234961609854
+  }
+ },
+ "most_influential": [
+  [
+   "MANE",
+   0.08873781150871374
+  ],
+  [
+   "BTGO",
+   0.19503557647806158
+  ]
+ ],
+ "per_deal": [
+  {
+   "ticker": "KLAR",
+   "date": "2025-09-10",
+   "position": "above",
+   "revision": 0.11,
+   "predicted": 0.3996,
+   "actual": 0.1455
+  },
+  {
+   "ticker": "LBRX",
+   "date": "2025-09-11",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.1533
+  },
+  {
+   "ticker": "FIGR",
+   "date": "2025-09-11",
+   "position": "above",
+   "revision": 0.32,
+   "predicted": 0.5401,
+   "actual": 0.2444
+  },
+  {
+   "ticker": "BRCB",
+   "date": "2025-09-12",
+   "position": "above",
+   "revision": 0.18,
+   "predicted": 0.5088,
+   "actual": 0.3765
+  },
+  {
+   "ticker": "GEMI",
+   "date": "2025-09-12",
+   "position": "above",
+   "revision": 0.56,
+   "predicted": 0.4443,
+   "actual": 0.1429
+  },
+  {
+   "ticker": "LGN",
+   "date": "2025-09-12",
+   "position": "within",
+   "revision": 0.04,
+   "predicted": 0.2022,
+   "actual": 0.0893
+  },
+  {
+   "ticker": "VIA",
+   "date": "2025-09-12",
+   "position": "above",
+   "revision": 0.1,
+   "predicted": 0.3806,
+   "actual": 0.0763
+  },
+  {
+   "ticker": "STUB",
+   "date": "2025-09-17",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": -0.0638
+  },
+  {
+   "ticker": "WBI",
+   "date": "2025-09-17",
+   "position": "within",
+   "revision": 0.08,
+   "predicted": 0.2731,
+   "actual": 0.1415
+  },
+  {
+   "ticker": "NTSK",
+   "date": "2025-09-18",
+   "position": "within",
+   "revision": 0.19,
+   "predicted": 0.4503,
+   "actual": 0.1837
+  },
+  {
+   "ticker": "PTRN",
+   "date": "2025-09-19",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.1164
+  },
+  {
+   "ticker": "NP",
+   "date": "2025-10-01",
+   "position": "within",
+   "revision": 0.05,
+   "predicted": 0.2187,
+   "actual": 0.24
+  },
+  {
+   "ticker": "CBK",
+   "date": "2025-10-02",
+   "position": "below",
+   "revision": -0.1,
+   "predicted": 0.0416,
+   "actual": 0.0
+  },
+  {
+   "ticker": "ALH",
+   "date": "2025-10-09",
+   "position": "within",
+   "revision": 0.07,
+   "predicted": 0.2544,
+   "actual": 0.1282
+  },
+  {
+   "ticker": "PXED",
+   "date": "2025-10-09",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.1922
+  },
+  {
+   "ticker": "MPLT",
+   "date": "2025-10-27",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.0788
+  },
+  {
+   "ticker": "NAVN",
+   "date": "2025-10-30",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": -0.2
+  },
+  {
+   "ticker": "BETA",
+   "date": "2025-11-04",
+   "position": "above",
+   "revision": 0.13,
+   "predicted": 0.436,
+   "actual": 0.0588
+  },
+  {
+   "ticker": "XZO",
+   "date": "2025-11-05",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.0005
+  },
+  {
+   "ticker": "AERO",
+   "date": "2025-11-06",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.0711
+  },
+  {
+   "ticker": "BLLN",
+   "date": "2025-11-06",
+   "position": "above",
+   "revision": 0.15,
+   "predicted": 0.4687,
+   "actual": 0.8157
+  },
+  {
+   "ticker": "EVMN",
+   "date": "2025-11-06",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.2644
+  },
+  {
+   "ticker": "CDNL",
+   "date": "2025-12-10",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.119
+  },
+  {
+   "ticker": "LMRI",
+   "date": "2025-12-11",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1459,
+   "actual": 0.0011
+  },
+  {
+   "ticker": "WLTH",
+   "date": "2025-12-12",
+   "position": "within",
+   "revision": 0.08,
+   "predicted": 0.2731,
+   "actual": 0.0136
+  },
+  {
+   "ticker": "ANDG",
+   "date": "2025-12-17",
+   "position": "within",
+   "revision": 0.07,
+   "predicted": 0.2544,
+   "actual": 0.4688
+  },
+  {
+   "ticker": "MDLN",
+   "date": "2025-12-17",
+   "position": "within",
+   "revision": 0.04,
+   "predicted": 0.2022,
+   "actual": 0.4138
+  },
+  {
+   "ticker": "AKTS",
+   "date": "2026-01-09",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.2444
+  },
+  {
+   "ticker": "BTGO",
+   "date": "2026-01-22",
+   "position": "above",
+   "revision": 0.13,
+   "predicted": 0.495,
+   "actual": 0.0272
+  },
+  {
+   "ticker": "EQPT",
+   "date": "2026-01-23",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": 0.329
+  },
+  {
+   "ticker": "LIFE",
+   "date": "2026-01-29",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": -0.1132
+  },
+  {
+   "ticker": "PICS",
+   "date": "2026-01-29",
+   "position": "within",
+   "revision": 0.09,
+   "predicted": 0.3227,
+   "actual": 0.0
+  },
+  {
+   "ticker": "YSS",
+   "date": "2026-01-29",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": -0.0115
+  },
+  {
+   "ticker": "MANE",
+   "date": "2026-02-04",
+   "position": "above",
+   "revision": 0.13,
+   "predicted": 0.495,
+   "actual": 1.2206
+  },
+  {
+   "ticker": "BOBS",
+   "date": "2026-02-05",
+   "position": "within",
+   "revision": -0.06,
+   "predicted": 0.1207,
+   "actual": 0.0012
+  },
+  {
+   "ticker": "EIKN",
+   "date": "2026-02-05",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": -0.1667
+  },
+  {
+   "ticker": "FPS",
+   "date": "2026-02-05",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": 0.0741
+  },
+  {
+   "ticker": "AGMB",
+   "date": "2026-02-06",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": -0.0844
+  },
+  {
+   "ticker": "OFRM",
+   "date": "2026-02-06",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": 0.1694
+  },
+  {
+   "ticker": "SGP",
+   "date": "2026-02-06",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": 0.65
+  },
+  {
+   "ticker": "AGBK",
+   "date": "2026-02-11",
+   "position": "within",
+   "revision": -0.27,
+   "predicted": 0.0276,
+   "actual": -0.1042
+  },
+  {
+   "ticker": "MWH",
+   "date": "2026-02-11",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.2268
+  },
+  {
+   "ticker": "APC",
+   "date": "2026-02-12",
+   "position": "within",
+   "revision": -0.05,
+   "predicted": 0.128,
+   "actual": -0.025
+  },
+  {
+   "ticker": "GENB",
+   "date": "2026-02-27",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": -0.2094
+  },
+  {
+   "ticker": "MMED",
+   "date": "2026-03-06",
+   "position": "below",
+   "revision": -0.25,
+   "predicted": -0.0096,
+   "actual": -0.0755
+  },
+  {
+   "ticker": "PAYP",
+   "date": "2026-03-12",
+   "position": "below",
+   "revision": -0.14,
+   "predicted": 0.0407,
+   "actual": 0.135
+  },
+  {
+   "ticker": "HMH",
+   "date": "2026-04-01",
+   "position": "within",
+   "revision": -0.02,
+   "predicted": 0.1543,
+   "actual": -0.036
+  },
+  {
+   "ticker": "ARXS",
+   "date": "2026-04-16",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.3839
+  },
+  {
+   "ticker": "MAIR",
+   "date": "2026-04-16",
+   "position": "within",
+   "revision": 0.04,
+   "predicted": 0.2327,
+   "actual": 0.1759
+  },
+  {
+   "ticker": "ALMR",
+   "date": "2026-04-17",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.2941
+  },
+  {
+   "ticker": "AVEX",
+   "date": "2026-04-17",
+   "position": "within",
+   "revision": 0.03,
+   "predicted": 0.217,
+   "actual": 0.3465
+  },
+  {
+   "ticker": "KLRA",
+   "date": "2026-04-17",
+   "position": "within",
+   "revision": 0.07,
+   "predicted": 0.2849,
+   "actual": 0.625
+  },
+  {
+   "ticker": "YSWY",
+   "date": "2026-04-22",
+   "position": "within",
+   "revision": -0.07,
+   "predicted": 0.1139,
+   "actual": 0.0615
+  },
+  {
+   "ticker": "ELMT",
+   "date": "2026-04-23",
+   "position": "within",
+   "revision": 0.08,
+   "predicted": 0.3036,
+   "actual": 0.2793
+  },
+  {
+   "ticker": "XE",
+   "date": "2026-04-24",
+   "position": "above",
+   "revision": 0.31,
+   "predicted": 0.604,
+   "actual": 0.2696
+  },
+  {
+   "ticker": "AVLN",
+   "date": "2026-04-30",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.6383
+  },
+  {
+   "ticker": "COAG",
+   "date": "2026-05-01",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.8889
+  },
+  {
+   "ticker": "SPTX",
+   "date": "2026-05-01",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": 0.1022
+  },
+  {
+   "ticker": "HAWK",
+   "date": "2026-05-07",
+   "position": "within",
+   "revision": 0.04,
+   "predicted": 0.2327,
+   "actual": 0.3077
+  },
+  {
+   "ticker": "SUJA",
+   "date": "2026-05-07",
+   "position": "within",
+   "revision": -0.07,
+   "predicted": 0.1139,
+   "actual": -0.15
+  },
+  {
+   "ticker": "MOBI",
+   "date": "2026-05-08",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": -0.2167
+  },
+  {
+   "ticker": "ODTX",
+   "date": "2026-05-08",
+   "position": "within",
+   "revision": 0.06,
+   "predicted": 0.2667,
+   "actual": -0.0878
+  },
+  {
+   "ticker": "FRVO",
+   "date": "2026-05-13",
+   "position": "above",
+   "revision": 0.2,
+   "predicted": 0.5883,
+   "actual": 0.3533
+  },
+  {
+   "ticker": "GMRS",
+   "date": "2026-05-13",
+   "position": "below",
+   "revision": -0.36,
+   "predicted": 0.0127,
+   "actual": -0.0767
+  },
+  {
+   "ticker": "CBRS",
+   "date": "2026-05-14",
+   "position": "above",
+   "revision": 0.54,
+   "predicted": 0.508,
+   "actual": 0.6815
+  },
+  {
+   "ticker": "EROK",
+   "date": "2026-05-14",
+   "position": "within",
+   "revision": 0.0,
+   "predicted": 0.1764,
+   "actual": 0.1805
+  },
+  {
+   "ticker": "LCLN",
+   "date": "2026-05-20",
+   "position": "within",
+   "revision": 0.05,
+   "predicted": 0.2492,
+   "actual": 0.126
+  }
+ ]
+}

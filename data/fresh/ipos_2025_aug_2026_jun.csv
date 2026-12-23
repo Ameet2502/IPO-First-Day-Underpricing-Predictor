@@ -1,0 +1,68 @@
+ticker,company,date,price,vs_midpoint,position,close,position_source_words,recap_return
+KLAR,Klarna,2025-09-10,40.00,0.11,above,45.82,above its range,0.15
+LBRX,LB Pharmaceuticals,2025-09-11,15.00,0.00,within,17.30,at the midpoint,0.15
+FIGR,Figure Technology,2025-09-11,25.00,0.32,above,31.11,above its upwardly revised range,0.24
+BRCB,Black Rock Coffee Bar,2025-09-12,20.00,0.18,above,27.53,above its range,0.38
+GEMI,Gemini Space Station,2025-09-12,28.00,0.56,above,32.00,above its upwardly revised range,0.14
+LGN,Legence,2025-09-12,28.00,0.04,within,30.50,above the midpoint,0.09
+VIA,Via Transportation,2025-09-12,46.00,0.10,above,49.51,above its range,0.08
+STUB,StubHub,2025-09-17,23.50,0.00,within,22.00,at the midpoint,-0.06
+WBI,WaterBridge Infrastructure,2025-09-17,20.00,0.08,within,22.83,top of the range,0.14
+NTSK,Netskope,2025-09-18,19.00,0.19,within,22.49,top of its upwardly revised range,0.18
+PTRN,Pattern Group,2025-09-19,14.00,0.00,within,15.63,at the midpoint,0.12
+NP,Neptune Insurance,2025-10-01,20.00,0.05,within,24.80,top of the range,0.24
+CBK,Commercial Bancgroup,2025-10-02,24.00,-0.10,below,24.00,below the range,0.00
+ALH,Alliance Laundry,2025-10-09,22.00,0.07,within,24.82,high end of the range,0.13
+PXED,Phoenix Education Partners,2025-10-09,32.00,0.00,within,38.15,at the midpoint,0.19
+MPLT,MapLight Therapeutics,2025-10-27,17.00,0.00,within,18.34,as expected,0.08
+NAVN,Navan,2025-10-30,25.00,0.00,within,20.00,at the midpoint,-0.20
+BETA,Beta Technologies,2025-11-04,34.00,0.13,above,36.00,above the range,0.06
+XZO,Exzeo Group,2025-11-05,21.00,0.00,within,21.01,at the midpoint,0.00
+AERO,Grupo Aeromexico,2025-11-06,19.00,0.00,within,20.35,at the midpoint,0.07
+BLLN,BillionToOne,2025-11-06,60.00,0.15,above,108.94,above the range,0.82
+EVMN,Evommune,2025-11-06,16.00,0.00,within,20.23,at the midpoint,0.26
+CDNL,Cardinal Infrastructure,2025-12-10,21.00,0.00,within,23.50,at the midpoint,0.12
+LMRI,Lumexa Imaging,2025-12-11,18.50,0.00,within,18.52,at the midpoint,0.00
+WLTH,Wealthfront,2025-12-12,14.00,0.08,within,14.19,top of the range,0.01
+ANDG,Andersen Group,2025-12-17,16.00,0.07,within,23.50,table +7%; text says midpoint,0.47
+MDLN,Medline,2025-12-17,29.00,0.04,within,41.00,above the midpoint,0.41
+AKTS,Aktis Oncology,2026-01-09,18.00,0.06,within,22.40,high end of the range,0.24
+BTGO,BitGo,2026-01-22,18.00,0.13,above,18.49,above the range,0.03
+EQPT,EquipmentShare,2026-01-23,24.50,0.00,within,32.56,at the midpoint,0.33
+LIFE,Ethos Technologies,2026-01-29,19.00,0.00,within,16.85,at the midpoint,-0.11
+PICS,PicPay,2026-01-29,19.00,0.09,within,19.00,top of the range,0.00
+YSS,York Space Systems,2026-01-29,34.00,0.06,within,33.61,top of the range,-0.01
+MANE,Veradermics,2026-02-04,17.00,0.13,above,37.75,above the range,1.22
+BOBS,Bob's Discount Furniture,2026-02-05,17.00,-0.06,within,17.02,low end of the range,0.00
+EIKN,Eikon Therapeutics,2026-02-05,18.00,0.06,within,15.00,top of the range,-0.17
+FPS,Forgent Power Solutions,2026-02-05,27.00,0.00,within,29.00,at the midpoint,0.07
+AGMB,AgomAb Therapeutics,2026-02-06,16.00,0.00,within,14.65,at the midpoint,-0.08
+OFRM,Once Upon a Farm,2026-02-06,18.00,0.00,within,21.05,at the midpoint,0.17
+SGP,SpyGlass Pharma,2026-02-06,16.00,0.00,within,26.40,at the midpoint,0.65
+AGBK,AGI,2026-02-11,12.00,-0.27,within,10.75,at the low end,-0.10
+MWH,SOLV Energy,2026-02-11,25.00,0.06,within,30.67,top of the range,0.23
+APC,ARKO Petroleum,2026-02-12,18.00,-0.05,within,17.55,bottom of the range,-0.03
+GENB,Generate Biomedicines,2026-02-27,16.00,0.00,within,12.65,at the midpoint,-0.21
+MMED,MiniMed,2026-03-06,20.00,-0.25,below,18.49,below the range,-0.08
+PAYP,PayPay,2026-03-12,16.00,-0.14,below,18.16,below the range,0.14
+HMH,HMH Holding,2026-04-01,20.00,-0.02,within,19.28,slightly below the midpoint,-0.04
+ARXS,Arxis,2026-04-16,28.00,0.06,within,38.75,high end,0.38
+MAIR,Madison Air Solutions,2026-04-16,27.00,0.04,within,31.75,high end,0.18
+ALMR,Alamar Biosciences,2026-04-17,17.00,0.06,within,22.00,high end,0.29
+AVEX,Aevex,2026-04-17,20.00,0.03,within,26.93,above the midpoint,0.35
+KLRA,Kailera Therapeutics,2026-04-17,16.00,0.07,within,26.00,high end,0.63
+YSWY,Yesway,2026-04-22,20.00,-0.07,within,21.23,low end,0.06
+ELMT,Elmet Group,2026-04-23,14.00,0.08,within,17.91,high end,0.28
+XE,X-Energy,2026-04-24,23.00,0.31,above,29.20,well above the range,0.27
+AVLN,Avalyn Pharma,2026-04-30,18.00,0.06,within,29.49,high end,0.64
+COAG,Hemab Therapeutics,2026-05-01,18.00,0.06,within,34.00,high end,0.89
+SPTX,Seaport Therapeutics,2026-05-01,18.00,0.06,within,19.84,high end,0.10
+HAWK,HawkEye 360,2026-05-07,26.00,0.04,within,34.00,top of the range,0.31
+SUJA,Suja Life,2026-05-07,21.00,-0.07,within,17.85,bottom of the range,-0.15
+MOBI,Mobia Medical,2026-05-08,15.00,0.00,within,11.75,at the midpoint,-0.22
+ODTX,Odyssey Therapeutics,2026-05-08,18.00,0.06,within,16.42,top of the range,-0.09
+FRVO,Fervo Energy,2026-05-13,27.00,0.20,above,36.54,above the upwardly revised range,0.35
+GMRS,GMR Solutions,2026-05-13,15.00,-0.36,below,13.85,slashed ahead of pricing,-0.07
+CBRS,Cerebras Systems,2026-05-14,185.00,0.54,above,311.07,above the upwardly revised range,0.68
+EROK,EagleRock Land,2026-05-14,18.50,0.00,within,21.84,at the midpoint,0.18
+LCLN,Lincoln International,2026-05-20,20.00,0.05,within,22.52,top of the range,0.13
