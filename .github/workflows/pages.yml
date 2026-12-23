@@ -38,7 +38,7 @@ jobs:
                  f"font-src https://fonts.gstatic.com; img-src data:; connect-src {host}; base-uri 'none'; form-action 'none'")
           p.write_text(s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">', 1))
           PY
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with: { path: web }
       - id: deploy
