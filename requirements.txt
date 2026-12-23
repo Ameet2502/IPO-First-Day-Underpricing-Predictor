@@ -10,4 +10,4 @@ beautifulsoup4>=4.12
 lxml>=4.9
 pytest>=7.0
 pyyaml>=6.0                  # production layer config
-sentence-transformers>=2.2   # optional; text_features.py falls back to TF-IDF+SVD if unavailable
+sentence-transformers>=6.3.0   # optional; text_features.py falls back to TF-IDF+SVD if unavailable
