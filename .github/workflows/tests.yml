@@ -1,0 +1,39 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements-lock.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-lock.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Tests (model, page, API, browser)
+        run: python -m pytest tests/ -q
+      - name: Offline end-to-end run of the original study
+        run: python -m src.run_pipeline --mode seed --permutations 19
+      - name: Known security holes in the packages the API runs on (blocks the build)
+        run: pip install pip-audit && pip-audit -r service/requirements.txt
+      - name: Known security holes in the training packages (report only)
+        continue-on-error: true
+        run: pip-audit -r requirements-lock.txt
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ipo-api .
+      - name: Start it and ask for a forecast
+        run: |
+          docker run -d --name api -e IPO_ALLOW_OPEN=1 -p 8000:8000 --read-only --cap-drop ALL ipo-api
+          for i in $(seq 20); do curl -fsS localhost:8000/readyz && break; sleep 1; done
+          curl -fsS localhost:8000/v1/forecast -H 'content-type: application/json' \
+            -d '{"price":22,"range_low":18,"range_high":20,"shares_offered":15000000}'

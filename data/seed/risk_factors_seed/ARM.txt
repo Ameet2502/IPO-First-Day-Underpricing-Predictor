@@ -1,0 +1,11 @@
+Risk Factors. Our business depends on the continued adoption of Arm-based products by
+our licensees and their customers, and any decline in demand for such products could
+adversely affect our royalty revenue. We generate revenue in part from a small number of
+significant licensees, and the loss of, or a reduction in orders from, any of these
+licensees could adversely affect our business. We face increasing competition from
+alternative processor architectures, including open-source instruction set architectures.
+We are subject to export control and economic sanctions laws, including restrictions
+related to certain jurisdictions, which could limit our ability to license our technology to
+certain customers. As a foreign private issuer incorporated in the United Kingdom, we are
+subject to different corporate governance and disclosure requirements than U.S. domestic
+issuers.

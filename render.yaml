@@ -1,0 +1,12 @@
+# One-click hosting of the API on Render (render.com, New > Blueprint).
+services:
+  - type: web
+    name: ipo-forecast-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /readyz
+    envVars:
+      - key: IPO_API_KEYS      # paste the hash printed by `python -m service.newkey`
+        sync: false
+      - key: IPO_RATE_PER_MIN
+        value: "60"

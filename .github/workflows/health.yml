@@ -1,0 +1,26 @@
+# Weekly check of the live model. Opens an issue if it should stand down.
+name: health
+on:
+  schedule:
+    - cron: "43 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements-lock.txt }
+      - run: pip install -r requirements-lock.txt
+      - run: python -m src.production health | tee health.json
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          s=$(python -c "import json;print(json.load(open('health.json'))['status'])" || echo "check failed")
+          if [ "$s" != "ok" ] && [ -z "$(gh issue list --state open --search 'Model health in:title' --json number --jq '.[].number')" ]; then
+            gh issue create --title "Model health: $s" --body-file health.json
+          fi

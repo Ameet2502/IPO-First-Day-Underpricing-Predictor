@@ -1,0 +1,19 @@
+{
+  "_comment": "Illustration only: Circle Internet Group's June 2025 IPO, taken from the frozen holdout file (already scored there). Terms as recorded in data/holdout/holdout_filled.csv; check against the 424B4 before relying on them.",
+  "ticker": "CRCL",
+  "issuer_name": "Circle Internet Group",
+  "pricing_date": "2025-06-04",
+  "first_trade_date": "2025-06-05",
+  "exchange": "NYSE",
+  "deal_type": "OPERATING_COMPANY",
+  "base_offer_price": 31.0,
+  "filing_range_low": 27.0,
+  "filing_range_high": 28.0,
+  "shares_offered": 34000000,
+  "shares_outstanding_post": 222540115,
+  "is_tech": 0,
+  "vc_backed": 1,
+  "vix_level": 18.48,
+  "lead_underwriters": "J.P. Morgan;Citigroup;Goldman Sachs",
+  "candidate_prices": [27.0, 28.0, 29.0, 30.0, 31.0, 32.0, 33.0]
+}

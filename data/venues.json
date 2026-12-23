@@ -1,0 +1,153 @@
+{
+ "checked": "2026-12-23",
+ "fx": {
+  "INR": 92.4,
+  "GBP": 0.783,
+  "HKD": 7.8,
+  "note": "Units per US dollar. INR and GBP: 21 December 2026. EUR (ECB 1.0690), JPY, SGD, AUD (Danmarks Nationalbank cross rates): 22 December 2026. HKD about 7.8 inside its band; SAR fixed at 3.75.",
+  "EUR": 0.9355,
+  "JPY": 161.7,
+  "SGD": 1.301,
+  "AUD": 1.54,
+  "SAR": 3.75
+ },
+ "list": [
+  {
+   "id": "nyse",
+   "name": "NYSE",
+   "place": "New York",
+   "country": "United States",
+   "pop": 17.7,
+   "pop_period": "1960-2025",
+   "pop_n": 14079,
+   "source": "https://www.nyse.com/publicdocs/nyse/listing/NYSE_Initial_Listing_Standards_Summary.pdf"
+  },
+  {
+   "id": "nasdaq",
+   "name": "Nasdaq Global Select",
+   "place": "New York",
+   "country": "United States",
+   "pop": 17.7,
+   "pop_period": "1960-2025",
+   "pop_n": 14079,
+   "source": "https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-5300-series"
+  },
+  {
+   "id": "lse",
+   "name": "London Main Market",
+   "place": "London",
+   "country": "United Kingdom",
+   "pop": 15.5,
+   "pop_period": "1959-2025",
+   "pop_n": 5457,
+   "source": "https://www.freshfields.com/en/our-thinking/blogs/transactions/uklr-commercial-companies-category-key-changes-for-ipo-candidates-102jehf"
+  },
+  {
+   "id": "hkex",
+   "name": "Hong Kong Main Board",
+   "place": "Hong Kong",
+   "country": "Hong Kong",
+   "pop": 38.1,
+   "pop_period": "1980-2025",
+   "pop_n": 2595,
+   "source": "https://www.pwccn.com/en/going-public/hk-2026.pdf"
+  },
+  {
+   "id": "india",
+   "name": "NSE and BSE mainboard",
+   "place": "Mumbai",
+   "country": "India",
+   "pop": 80.4,
+   "pop_period": "1990-2024",
+   "pop_n": 3456,
+   "source": "https://www.mondaq.com/india/commoditiesderivativesstock-exchanges/1762642/mof-notifies-the-securities-contracts-regulation-amendment-rules-2026"
+  },
+  {
+   "id": "gift",
+   "name": "GIFT City exchanges",
+   "place": "Gujarat",
+   "country": "India",
+   "pop": null,
+   "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jan/doc2024124300801.pdf"
+  },
+  {
+   "id": "euronext",
+   "name": "Euronext Amsterdam",
+   "place": "Amsterdam",
+   "country": "Netherlands",
+   "pop": 13.0,
+   "pop_period": "1983-2024",
+   "pop_n": 227,
+   "source": "https://www.euronext.com/en/news/euronext-introduces-new-admission-framework"
+  },
+  {
+   "id": "sgx",
+   "name": "SGX Mainboard",
+   "place": "Singapore",
+   "country": "Singapore",
+   "pop": 24.4,
+   "pop_period": "1973-2025",
+   "pop_n": 749,
+   "source": "https://rulebook.sgx.com/node/4856"
+  },
+  {
+   "id": "tse",
+   "name": "Tokyo Prime Market",
+   "place": "Tokyo",
+   "country": "Japan",
+   "pop": 48.7,
+   "pop_period": "1970-2025",
+   "pop_n": 4306,
+   "source": "https://www.jpx.co.jp/english/equities/listing/criteria/listing/index.html"
+  },
+  {
+   "id": "asx",
+   "name": "ASX",
+   "place": "Sydney",
+   "country": "Australia",
+   "pop": 20.1,
+   "pop_period": "1976-2025",
+   "pop_n": 2578,
+   "source": "https://www.asx.com.au/listings/how-to-list/listing-requirements"
+  },
+  {
+   "id": "saudi",
+   "name": "Saudi Exchange Main Market",
+   "place": "Riyadh",
+   "country": "Saudi Arabia",
+   "pop": 102.3,
+   "pop_period": "2003-2024",
+   "pop_n": 242,
+   "source": "https://resourcehub.bakermckenzie.com/en/resources/cross-border-listings-guide/europe-middle-east--africa/saudi-stock-exchange/topics/quick-summary"
+  }
+ ],
+ "pop_source": "https://site.warrington.ufl.edu/ritter/files/IPOs-International.pdf",
+ "routes": {
+  "ipo": {
+   "spread_small": 7.0,
+   "small_limit": 160,
+   "share_exactly_7": 93.3,
+   "spread_large": 5.0,
+   "source": "https://site.warrington.ufl.edu/ritter/files/IPOs-Underwriting.pdf",
+   "note": "Table 10: 93.3% of $30M to $160M deals paid exactly 7%, 2001-2025. Table 11: 2025 proceeds-weighted mean 5.0%."
+  },
+  "direct": {
+   "early_n": 12,
+   "early_mean": -1.8,
+   "late_n": 27,
+   "late_median": -18.3,
+   "min_public_value": 250,
+   "min_auction": 100,
+   "source": "https://site.warrington.ufl.edu/ritter/files/IPOs-Underwriting.pdf",
+   "rule_source": "https://www.govinfo.gov/content/pkg/FR-2020-04-01/html/2020-06732.htm",
+   "note": "Table 13a, first day measured from opening trade to close. 12 listings 2018-2021 (mean); 27 listings 2022 to May 2026 (median)."
+  },
+  "spac": {
+   "n": 625,
+   "one_year": -51.2,
+   "redemption": 68.4,
+   "source": "https://site.warrington.ufl.edu/ritter/files/IPOs-SPACs.pdf",
+   "note": "Table 15c, mergers 2012-2024, average one-year return from the merger. Table 12, average share of cash redeemed, 643 mergers."
+  }
+ }
+}

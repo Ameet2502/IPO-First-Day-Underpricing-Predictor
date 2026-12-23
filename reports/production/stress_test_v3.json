@@ -1,0 +1,60 @@
+{
+ "note": "v3 on the nine v1 questions, same pass rules, on deals already seen",
+ "n_passed": 5,
+ "tests": [
+  {
+   "name": "Market shock",
+   "question": "Does the forecast react if the VIX goes to 80?",
+   "passed": false,
+   "result": "still no VIX input, but a hot IPO market moves it from +28% to +57%"
+  },
+  {
+   "name": "Response to demand",
+   "question": "Does stronger demand always mean a bigger forecast?",
+   "passed": false,
+   "result": "slips by at most 6 points as demand rises, instead of 62"
+  },
+  {
+   "name": "Against a one-line rule",
+   "question": "Does the GP beat a straight line on price revision alone?",
+   "passed": false,
+   "result": "R2 +0.31 vs +0.30 for the line; 95% interval of the gap -0.12 to +0.42"
+  },
+  {
+   "name": "Remove one training deal",
+   "question": "Does the holdout result survive losing any single deal?",
+   "passed": true,
+   "result": "2026 R2 stays above zero for all 48; worst +0.20"
+  },
+  {
+   "name": "Refit on resampled deals",
+   "question": "Would a slightly different sample give the same model?",
+   "passed": false,
+   "result": "2026 R2 above zero in 72% of 200 refits; median +0.13"
+  },
+  {
+   "name": "Errors in closing prices",
+   "question": "Does it survive small errors in the training returns?",
+   "passed": true,
+   "result": "2-point errors: 2026 R2 +0.26 in the worst 5% of runs"
+  },
+  {
+   "name": "Unseen market regime",
+   "question": "Does it work in a market regime it was not trained on?",
+   "passed": true,
+   "result": "each period held out in turn; worst R2 +0.25"
+  },
+  {
+   "name": "Without the biggest outlier",
+   "question": "Is the holdout pass down to one deal?",
+   "passed": true,
+   "result": "R2 +0.36 without Figma, +0.31 with it"
+  },
+  {
+   "name": "Below-offer closes",
+   "question": "Does its break risk beat quoting the average break rate?",
+   "passed": true,
+   "result": "Brier 0.155 vs 0.201; AUC 0.79 on 15 breaks"
+  }
+ ]
+}

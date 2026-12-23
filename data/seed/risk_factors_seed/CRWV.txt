@@ -1,0 +1,10 @@
+Risk Factors. We have a limited operating history in our current business model and have
+incurred significant losses as we have invested in building out our AI cloud infrastructure.
+Our business depends on our ability to obtain sufficient quantities of graphics processing
+units and other specialized hardware from a small number of suppliers, and any shortage or
+delay could impair our ability to meet customer demand. A substantial portion of our revenue
+is concentrated among a small number of large customers, and the loss of any of these
+customers could materially harm our results of operations. We have incurred substantial
+indebtedness to finance the buildout of our data center infrastructure, which could limit
+our financial flexibility. Our industry is characterized by rapid technological change and
+intense competition from much larger, well-capitalized cloud infrastructure providers.

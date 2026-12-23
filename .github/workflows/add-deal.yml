@@ -1,0 +1,52 @@
+# A form for adding a finished IPO: Actions > add a deal > Run workflow.
+# The model refits on it and the public page is rebuilt.
+name: add a deal
+on:
+  workflow_dispatch:
+    inputs:
+      ticker: { description: "Ticker", required: true }
+      company: { description: "Company name", required: true }
+      date: { description: "First trading day, like 2027-01-20", required: true }
+      lo: { description: "Low end of the last price range", required: true }
+      hi: { description: "High end of the last price range", required: true }
+      price: { description: "Final offer price", required: true }
+      close: { description: "First-day close, source 1 (such as IPOScoop)", required: true }
+      close_b: { description: "First-day close, source 2 (such as Nasdaq.com)", required: true }
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: add-deal, cancel-in-progress: false }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements-lock.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-lock.txt
+      - name: Check the deal, add it and refit
+        env:                       # values go in as data, never as part of a command
+          TICKER: ${{ inputs.ticker }}
+          COMPANY: ${{ inputs.company }}
+          DATE: ${{ inputs.date }}
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          PRICE: ${{ inputs.price }}
+          CLOSE: ${{ inputs.close }}
+          CLOSE_B: ${{ inputs.close_b }}
+        run: |
+          python -m src.production add-deal "--ticker=$TICKER" "--company=$COMPANY" "--date=$DATE" "--lo=$LO" "--hi=$HI" \
+            "--price=$PRICE" "--close=$CLOSE" "--close-b=$CLOSE_B"
+          python -m pytest -q tests/test_web.py tests/test_service.py
+      - name: Save and rebuild the page
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fresh web/model.js artifacts reports/production/stress_test_v3.json
+          git commit -m "Add a finished deal and refit"
+          git push
+          gh workflow run page

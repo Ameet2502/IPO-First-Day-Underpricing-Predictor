@@ -1,0 +1,361 @@
+{
+  "n": 41,
+  "r2": 0.12824725262019387,
+  "r2_ci95": [
+    -0.46892446044271296,
+    0.5111016922586581
+  ],
+  "spearman": 0.637568883128595,
+  "p_one_sided": 3.677221471369683e-06,
+  "mae": 0.18493274622669037,
+  "mae_benchmark": 0.2236674122550465,
+  "scored_at_utc": "2026-12-23T14:35:51+00:00",
+  "spec_sha256": "53dcf59d605212195732b8998f5c48b5f44706caf6c5f8a85b3bd2ab4fcaf655",
+  "verdict": "PASS",
+  "interval_coverage": 0.975609756097561,
+  "mean_return_by_position": {
+    "above": [
+      7,
+      0.3524
+    ],
+    "below": [
+      7,
+      -0.0494
+    ],
+    "within": [
+      27,
+      0.1473
+    ]
+  },
+  "bias": -0.05465393385119095,
+  "per_deal": [
+    {
+      "ticker": "INIO",
+      "date": "2026-06-04",
+      "position": "within",
+      "revision": 0.06,
+      "predicted": 0.2891,
+      "actual": 0.2333
+    },
+    {
+      "ticker": "LFTO",
+      "date": "2026-06-04",
+      "position": "above",
+      "revision": 0.1,
+      "predicted": 0.5483,
+      "actual": 0.237
+    },
+    {
+      "ticker": "SSMR",
+      "date": "2026-06-04",
+      "position": "within",
+      "revision": -0.1,
+      "predicted": 0.0351,
+      "actual": 0.2726
+    },
+    {
+      "ticker": "QNT",
+      "date": "2026-06-04",
+      "position": "above",
+      "revision": 0.26,
+      "predicted": 0.7789,
+      "actual": 0.0063
+    },
+    {
+      "ticker": "AADX",
+      "date": "2026-06-03",
+      "position": "within",
+      "revision": 0.03,
+      "predicted": 0.2414,
+      "actual": -0.0495
+    },
+    {
+      "ticker": "PBLS",
+      "date": "2026-06-10",
+      "position": "above",
+      "revision": 0.11,
+      "predicted": 0.5642,
+      "actual": 0.58
+    },
+    {
+      "ticker": "SPCX",
+      "date": "2026-06-12",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.1922
+    },
+    {
+      "ticker": "WHK",
+      "date": "2026-06-09",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.0
+    },
+    {
+      "ticker": "FRBT",
+      "date": "2026-06-11",
+      "position": "within",
+      "revision": -0.05,
+      "predicted": 0.1145,
+      "actual": 0.0056
+    },
+    {
+      "ticker": "EROC",
+      "date": "2026-06-10",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": -0.1279
+    },
+    {
+      "ticker": "KARD",
+      "date": "2026-06-18",
+      "position": "within",
+      "revision": 0.07,
+      "predicted": 0.3049,
+      "actual": 0.375
+    },
+    {
+      "ticker": "DPC",
+      "date": "2026-06-25",
+      "position": "above",
+      "revision": 0.1,
+      "predicted": 0.5483,
+      "actual": 0.4206
+    },
+    {
+      "ticker": "SIND",
+      "date": "2026-06-26",
+      "position": "within",
+      "revision": -0.02,
+      "predicted": 0.1621,
+      "actual": 0.0
+    },
+    {
+      "ticker": "BSP",
+      "date": "2026-07-01",
+      "position": "above",
+      "revision": 0.07,
+      "predicted": 0.5007,
+      "actual": 0.3966
+    },
+    {
+      "ticker": "LIME",
+      "date": "2026-07-01",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.04
+    },
+    {
+      "ticker": "ITG",
+      "date": "2026-07-01",
+      "position": "below",
+      "revision": -0.22,
+      "predicted": -0.2224,
+      "actual": 0.1069
+    },
+    {
+      "ticker": "CSQR",
+      "date": "2026-07-16",
+      "position": "below",
+      "revision": -0.16,
+      "predicted": -0.1272,
+      "actual": -0.0157
+    },
+    {
+      "ticker": "STDN",
+      "date": "2026-07-16",
+      "position": "below",
+      "revision": -0.23,
+      "predicted": -0.2383,
+      "actual": -0.18
+    },
+    {
+      "ticker": "SCTX",
+      "date": "2026-07-24",
+      "position": "within",
+      "revision": 0.07,
+      "predicted": 0.3049,
+      "actual": 0.4433
+    },
+    {
+      "ticker": "APMD",
+      "date": "2026-07-31",
+      "position": "within",
+      "revision": 0.07,
+      "predicted": 0.3049,
+      "actual": 0.5625
+    },
+    {
+      "ticker": "REF",
+      "date": "2026-07-30",
+      "position": "within",
+      "revision": -0.06,
+      "predicted": 0.0986,
+      "actual": 0.0053
+    },
+    {
+      "ticker": "JMKE",
+      "date": "2026-07-30",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": -0.0596
+    },
+    {
+      "ticker": "BRVE",
+      "date": "2026-08-06",
+      "position": "above",
+      "revision": 0.13,
+      "predicted": 0.5959,
+      "actual": 0.6556
+    },
+    {
+      "ticker": "ATTO",
+      "date": "2026-08-05",
+      "position": "within",
+      "revision": 0.06,
+      "predicted": 0.2891,
+      "actual": 0.2882
+    },
+    {
+      "ticker": "LTGO",
+      "date": "2026-08-07",
+      "position": "within",
+      "revision": 0.06,
+      "predicted": 0.2891,
+      "actual": 0.0139
+    },
+    {
+      "ticker": "BLSM",
+      "date": "2026-08-07",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.0
+    },
+    {
+      "ticker": "LYNX",
+      "date": "2026-08-19",
+      "position": "below",
+      "revision": -0.15,
+      "predicted": -0.1113,
+      "actual": -0.1423
+    },
+    {
+      "ticker": "ASBH",
+      "date": "2026-09-16",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.0625
+    },
+    {
+      "ticker": "OIG",
+      "date": "2026-09-18",
+      "position": "below",
+      "revision": -0.25,
+      "predicted": -0.2467,
+      "actual": -0.0283
+    },
+    {
+      "ticker": "ETRA",
+      "date": "2026-09-18",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": -0.1167
+    },
+    {
+      "ticker": "ADRX",
+      "date": "2026-09-25",
+      "position": "within",
+      "revision": 0.06,
+      "predicted": 0.2891,
+      "actual": 0.1382
+    },
+    {
+      "ticker": "ACCV",
+      "date": "2026-09-30",
+      "position": "below",
+      "revision": -0.18,
+      "predicted": -0.1589,
+      "actual": -0.0028
+    },
+    {
+      "ticker": "TRXB",
+      "date": "2026-10-09",
+      "position": "within",
+      "revision": -0.07,
+      "predicted": 0.0827,
+      "actual": 0.0
+    },
+    {
+      "ticker": "CTY",
+      "date": "2026-10-16",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.2439
+    },
+    {
+      "ticker": "IAM",
+      "date": "2026-10-15",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.1819
+    },
+    {
+      "ticker": "LYCA",
+      "date": "2026-10-23",
+      "position": "within",
+      "revision": 0.06,
+      "predicted": 0.2891,
+      "actual": 0.6672
+    },
+    {
+      "ticker": "ASPE",
+      "date": "2026-10-30",
+      "position": "within",
+      "revision": -0.06,
+      "predicted": 0.0986,
+      "actual": -0.0073
+    },
+    {
+      "ticker": "BBTX",
+      "date": "2026-10-30",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": -0.0631
+    },
+    {
+      "ticker": "VVVV",
+      "date": "2026-11-13",
+      "position": "below",
+      "revision": -0.2,
+      "predicted": -0.1907,
+      "actual": -0.0833
+    },
+    {
+      "ticker": "WWB",
+      "date": "2026-11-13",
+      "position": "within",
+      "revision": 0.0,
+      "predicted": 0.1938,
+      "actual": 0.6765
+    },
+    {
+      "ticker": "ANT",
+      "date": "2026-11-19",
+      "position": "above",
+      "revision": 0.12,
+      "predicted": 0.58,
+      "actual": 0.1707
+    }
+  ]
+}

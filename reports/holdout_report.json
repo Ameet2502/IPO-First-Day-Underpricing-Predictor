@@ -1,0 +1,124 @@
+{
+  "scored_at_utc": "2026-12-23T13:24:44+00:00",
+  "spec_sha256": "864fa0dbf3b001a5a6f7542539845847b7356c1a215571e5230790a68b9a1ae9",
+  "n_holdout_deals": 20,
+  "n_training_deals": 28,
+  "benchmark_training_mean": 0.3611381998193603,
+  "r2_os_vs_training_mean": 0.2892848921572061,
+  "r2_os_bootstrap_ci95": [
+    0.10262562756248617,
+    0.7574833099831183
+  ],
+  "spearman_rho": 0.7924812030075187,
+  "spearman_one_sided_p": 1.551543397111867e-05,
+  "mae_model": 0.2553753322338069,
+  "mae_benchmark": 0.35959799172880824,
+  "primary_passed": true,
+  "secondary_passed": true,
+  "verdict": "PASS",
+  "per_deal": [
+    {
+      "ticker": "CHA",
+      "actual": 0.15857142857142859,
+      "predicted": 0.1678656249094308
+    },
+    {
+      "ticker": "AII",
+      "actual": 0.05624999999999991,
+      "predicted": 0.03550033679993486
+    },
+    {
+      "ticker": "ETOR",
+      "actual": 0.28846153846153855,
+      "predicted": 0.47961913722952554
+    },
+    {
+      "ticker": "HNGE",
+      "actual": 0.17375000000000007,
+      "predicted": 0.3294715605122181
+    },
+    {
+      "ticker": "MNTN",
+      "actual": 0.6475,
+      "predicted": 0.3294698916479648
+    },
+    {
+      "ticker": "CRCL",
+      "actual": 1.6848387096774196,
+      "predicted": 0.8668657940233697
+    },
+    {
+      "ticker": "OMDA",
+      "actual": 0.21052631578947367,
+      "predicted": 0.03537917981945837
+    },
+    {
+      "ticker": "ASIC",
+      "actual": 0.45176470588235285,
+      "predicted": 0.5250644572598647
+    },
+    {
+      "ticker": "VOYG",
+      "actual": 0.8219354838709676,
+      "predicted": 0.8668643864851766
+    },
+    {
+      "ticker": "CHYM",
+      "actual": 0.37444444444444436,
+      "predicted": 0.44676768362976826
+    },
+    {
+      "ticker": "CAI",
+      "actual": 0.33333333333333326,
+      "predicted": 0.41741659461258024
+    },
+    {
+      "ticker": "SLDE",
+      "actual": 0.19117647058823528,
+      "predicted": 0.2750226460142966
+    },
+    {
+      "ticker": "CARL",
+      "actual": -0.033333333333333326,
+      "predicted": 0.03538112958842299
+    },
+    {
+      "ticker": "NIQ",
+      "actual": -0.09476190476190471,
+      "predicted": -0.039323107490826625
+    },
+    {
+      "ticker": "MH",
+      "actual": 0.0,
+      "predicted": 0.122981319123667
+    },
+    {
+      "ticker": "ARX",
+      "actual": 0.26190476190476186,
+      "predicted": 0.4307389381972239
+    },
+    {
+      "ticker": "FIG",
+      "actual": 2.5,
+      "predicted": 0.43754108696226
+    },
+    {
+      "ticker": "FLY",
+      "actual": 0.34111111111111114,
+      "predicted": 0.3054127462325146
+    },
+    {
+      "ticker": "WYFI",
+      "actual": -0.045882352941176485,
+      "predicted": 0.2750226858298072
+    },
+    {
+      "ticker": "MIAX",
+      "actual": 0.3365217391304347,
+      "predicted": 0.5624428028335628
+    }
+  ],
+  "note": "Interpret with the sample size in mind. A PASS on a few dozen deals is evidence, not proof; a FAIL is a real result and should be reported.",
+  "original_scored_at_utc": "2026-11-20T12:29:28+00:00",
+  "regeneration_note": "The holdout was scored once on 2026-11-20 (see data/holdout/HOLDOUT_RESULT_v1.md). That working copy was lost; this file was regenerated on 2026-12-23 from the same frozen spec and the restored holdout files to confirm the result reproduces. Every metric matches the original to the reported precision."
+}

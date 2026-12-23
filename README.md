@@ -1,4 +1,50 @@
-# IPO First-Day Underpricing Predictor
+# IPO pricing desk
+
+Forecasts the first-day return of a US IPO at the pricing call, shows what each
+candidate price would cost the issuer, compares an IPO with a direct listing and
+a SPAC, and screens eleven exchanges in nine markets for where to list. The page in `web/` runs entirely in the browser.
+
+## Where things stand (v25, December 2026)
+
+| Version | What it is | Evidence |
+| --- | --- | --- |
+| v1, Gaussian Process on 28 deals | the original model, frozen | Passed its frozen 20-deal holdout (R2 +0.29), then **failed 6 of 9 stress tests**: ignores the VIX, size and overhang; removing one training deal can take the holdout R2 below zero; does not beat a one-line rule on price revision |
+| v2, all-years | 8,614 IPOs of history plus one straight line, frozen before the 2026 deals were collected | **Passed** on 41 IPOs from June to November 2026: R2 +0.13 (95% CI -0.47 to +0.51), Spearman +0.64 |
+| v3, four forecasts averaged | market average, history, line and curve, refitted after every deal. **Used by the page** | Walk-forward on 77 deals: R2 +0.31 (95% CI +0.18 to +0.49), average miss 20 points vs 26; on the 2026 deals alone +0.24 (CI -0.32 to +0.57). Chosen after seeing those deals, so its clean test is still ahead. Passes 5 of the same 9 stress tests (`reports/production/stress_test_v3.json`) |
+
+R2 is measured against guessing that year's market average. Learning the
+weights (`src/production/online.py`) did no better than equal weights (+0.32 vs
++0.31 overall, +0.12 vs +0.24 on 2026), so equal weights are used.
+
+Not investment, legal or listing advice.
+
+```
+pip install -r requirements.txt
+python -m src.production forecast --price 22 --lo 18 --hi 20
+python -m src.production add-deal --ticker XYZ --company "Example" --date 2027-01-20 --price 22 --lo 18 --hi 20 --close 29.4
+python -m src.production export-web        # rebuild the page's data
+python -m pytest -q
+```
+
+Push to `main` and `.github/workflows/pages.yml` refits, tests, rebuilds and
+publishes the page at
+https://ameet2502.github.io/IPO-First-Day-Underpricing-Predictor/. `service/` is the
+same forecast as an HTTP API. The AI note writer (`api/memo.js`, Groq) is optional and off by default;
+it runs on Vercel with the key held there, and discards any rewrite that
+changes a number.
+
+| Read | For |
+| --- | --- |
+| `DEPLOY.md` | putting it live, adding a deal, fixing problems |
+| `reports/production/MODEL_CARD_V3.md` | what the live model is, its evidence, limits and controls |
+| `reports/production/STRESS_TEST.md` | what broke in v1 |
+| `reports/production/fresh_test_v2.json`, `data/fresh/SOURCES.md` | the 2026 test and its sources |
+| `data/history/SOURCES.md` | the 1980-2026 history and the checks on it |
+| `PRODUCTION_GUIDE.md` | registry, logs and monitor around v1 |
+
+---
+
+# Research record: the original first-day underpricing study
 
 Predicts the direction and magnitude of IPO first-day underpricing
 (`(close_day1 - offer_price) / offer_price`) from S-1 registration
@@ -8,27 +54,143 @@ established in the Loughran & Ritter IPO underpricing literature.
 
 ## Headline finding (read this first)
 
-At n=28, no linear or kernel model tested here reliably beats a
-naive baseline out of sample. Leave-one-out cross-validated Q2 (out-of-
-sample R2) for the full feature set is modest-to-negative depending on
-the random draw and data quality (full_Ridge: roughly -0.43 to +0.12
-across runs; full_Lasso and full_ElasticNet stay negative even on the
-healthiest run seen so far); only a 6-feature GPR-ARD baseline, scoped
-down specifically because higher-dimensional GPR degenerates at this
-sample size, clears a small positive Q2 (~0.04). **That is the actual
-result, not a bug to be explained away**: with 28 hand-verified IPOs
-spanning three market regimes, this is what a methodologically careful
-pipeline can honestly extract, and it is reported as such rather than
-tuned or cherry-picked into a better-looking number. The value of this
-project is the discipline around that finding — LOOCV instead of a
-meaningless train/test split, conformal prediction intervals instead of
-a bare point forecast, a pre-registered regularization-sensitivity check
-that confirms no alpha rescues the negative-Q2 models, and a caught-and-
-fixed data-integrity bug (a silently-zeroing sentiment dictionary) that
-is exactly the kind of thing that produces a fake positive result if it
-goes unnoticed. See "Design decisions" in `src/model.py` and the git
-history below for the full trail of what was tried, what was rejected,
-and why.
+**The signal is in the deal terms, not the filing text, and it only
+survives in small nonlinear models.** On 28 hand-verified US IPOs
+(2019-2025), with first-day returns corrected in v21 and re-checked against
+news sources in v23 (see below):
+
+| Model | LOOCV Q2 | Beats shuffled noise? (p) | Walk-forward R2_OS | Real-time backtest excess return (p) |
+| --- | --- | --- | --- | --- |
+| GPR-ARD, 6 deal/market features | **+0.450** | yes (0.005) | **+0.231** | +5.8 pts (0.173) |
+| LightGBM, depth 2 (kept as a control) | **+0.470** | yes (0.005) | **+0.411** | not tested |
+| OLS, same 6 features | +0.161 | yes (0.005) | -0.354 | not tested |
+| Ridge, full features incl. FinBERT + sentiment | -0.197 | no (0.095) | -0.632 | -2.2 pts (0.576) |
+
+Read it this way. The 6 classic deal and market features (price
+revision, deal size, VC backing, tech sector, share overhang, VIX)
+carry real out-of-sample signal: three models beat 199 shuffled datasets
+(and survive a Bonferroni correction for the 4 models tested), and the
+two nonlinear ones (GPR-ARD and a heavily constrained LightGBM) also beat
+the historical average in a strictly chronological walk-forward test. Adding the S-1 text (FinBERT embeddings
+and Loughran-McDonald sentiment) makes things worse, not better: the
+full-feature Ridge is indistinguishable from noise. At 28 deals with
+1,500+ text dimensions, the text cannot earn its keep.
+
+**How fragile is it?** (v23 robustness checks, `src/robustness.py`.)
+Four big pops (Airbnb, Snowflake, Cava, Affirm) carry 48% of the variance
+being explained. Drop the top 3 and the GP's Q2 falls from +0.45 to
++0.11; drop the top 5 and it is -0.08. Its bootstrap 95% interval for Q2
+is [-0.01, +0.69], and the ranking signal is steadier (Spearman +0.65,
+interval [+0.34, +0.84]). LightGBM holds up much better to dropping
+pops (+0.46 after the top 3), so the signal is not just "it spotted the
+biggest pops", but it is thin and the GP's squared-error score leans on
+them. The "subscribe if the forecast beats the historical median" rule
+earned +5.8 points over buying every deal in real time, on 16 forecasts,
+p = 0.173: not significant. (v21 showed +14.6 points, p = 0.022; three
+small corrections to first-day closes in v23 moved it, which is itself
+the finding: the trading result is not robust.) The 6 features were also
+chosen by testing 6, 14 and 32 features on this same sample, which a
+permutation test does not account for. The frozen-spec holdout test
+below (`src/holdout.py`) exists to settle that on deals the model has
+never seen.
+
+**v21 correction, and why these numbers differ from earlier versions.**
+Every result before v21 was computed on a partly wrong target. Free daily
+price history (Yahoo Finance) does not start on the IPO day for many of
+these stocks, and the code silently took a later day as "day 1": 21 of 28
+downloaded first-day closes were off by more than 2% (Airbnb $157.30
+instead of $144.71; Robinhood +45% instead of -8%). The pipeline now
+refuses any price bar not dated on the IPO date and uses a hand-entered
+first-day close from `deal_characteristics.csv` instead (see that file's
+sources note: the values still need a final check against exchange
+data). Numbers quoted elsewhere in this README that predate v21 are
+superseded by the table above.
+
+**v23: the closes were checked against news sources.** 24 of 28 are
+confirmed (15 match a stated close exactly, 7 match a reported % move to
+rounding, 2 were corrected: Corebridge 20.45 -> 20.73 and On Holding
+36.02 -> 35.00; Duolingo moved by one cent). Four are still open: TPG and
+Venture Global (sources give only the open or intraday moves), Uber (0.1%
+gap between sources) and Amer Sports (sources disagree by a wide margin).
+`data/raw/day1_close_verification.csv` lists every ticker with its status,
+evidence and link; check the open ones against Nasdaq/NYSE data.
+
+**v23: the frozen-spec holdout test.** `configs/frozen_spec_v1.json`
+fixes the model (6 features, exact GP kernel and settings), the 28
+training deals (with a data hash), the rule for which new IPOs count, and
+the pass/fail criteria, all before any new IPO is scored. The spec carries
+its own hash, `python -m src.holdout verify` fails if the spec, the code or
+the training data changed, and scoring locks the spec afterwards. See
+`data/holdout/README_HOLDOUT.md` for what to collect. Needs 15+ post-2025-03-28
+IPOs for a PASS/FAIL verdict.
+
+**Holdout result (scored once, 2026-11-20): PASS.** On 20 US IPOs from
+April to August 2025 (`data/holdout/holdout_primary_20.csv`), R2_OS against
+the training mean was +0.289 (bootstrap 95% CI +0.10 to +0.76), Spearman
++0.79 (one-sided p < 0.001), MAE 0.255 vs 0.360 for the benchmark. Caveats
+and sensitivity runs are in `data/holdout/HOLDOUT_RESULT_v1.md`. The
+exclusions file lists HTFL (no price bar on its IPO date); the four deals
+dropped for missing filing terms were recorded in a working copy that was
+lost, so their names are not in this repo.
+
+**v24: production layer.** `src/production/` wraps the frozen model in the
+controls a bank's model risk function expects: a model registry with hashes
+and a status workflow, an input contract that refuses bad or out-of-scope
+deals, out-of-domain checks, a pricing curve with 90% intervals, a
+hash-chained (tamper-evident) log of every prediction and outcome, a monitor with automatic
+REVIEW triggers, and a generated model card and validation report.
+Step-by-step instructions: `PRODUCTION_GUIDE.md`. v24 also fixes an
+off-by-one in the conformal intervals (`model.py`, see the comment in
+`loocv_conformal_intervals`): they were one order statistic too wide.
+
+## Quickstart
+
+```
+pip install -r requirements.txt
+python -m src.run_pipeline --mode seed                 # offline demo, ~1 min, placeholder data
+python -m src.run_pipeline --mode live                 # real data, ~50 min (see HOWTO_RUN_LIVE.md)
+python -m src.run_pipeline --mode model --dataset data/processed/ipo_dataset.csv
+                                                       # re-analyse an existing dataset in ~1 min
+python -m pytest tests/ -q                             # all tests
+
+python -m src.production register                      # production layer: see PRODUCTION_GUIDE.md
+python -m src.production predict --deal examples/deal_example.json --dry-run
+```
+
+Outputs land in `reports/`: per-IPO predictions, feature importances,
+`evaluation.json`, `walk_forward_predictions.csv`, and four charts in
+`reports/figures/`. Charts from `--mode seed` are watermarked
+"SEED DATA: ILLUSTRATIVE ONLY", because seed numbers are placeholders.
+
+## Evaluation: is it real, does it survive time, is it worth money?
+
+LOOCV Q2 alone answers "how well does it predict out of sample?" It leaves
+open the three questions an investment committee asks next. `src/evaluation.py`
+answers each one on the same data, with the same fold-safe pipelines:
+
+| Question | Test | What "pass" means |
+| --- | --- | --- |
+| Is the Q2 real, or luck? | **Permutation test.** Shuffle `day1_return` across companies 199 times, rerun the identical LOOCV each time, and count how often noise scores at least as well as the real data. | p < 0.05: the model beats 95% of shuffled datasets |
+| Would it have worked in real time? | **Walk-forward.** Predict each IPO using only IPOs that priced strictly earlier (same-day deals never see each other). Scored with the Campbell-Thompson (2008) out-of-sample R2 against the expanding historical mean, the standard bar in the return-predictability literature. | R2_OS > 0: beats what a naive investor knew on that date |
+| Is it worth money? | **IPO allocation backtest.** Subscribe only to the model's picks vs. subscribing to every deal; equal-weighted first-day return, with a permutation p-value against same-size random picks. Two versions: a ranking test (LOOCV, top half) and a fully real-time rule (walk-forward prediction beats the median first-day return of all prior deals). | Picks beat all deals with p < 0.05 |
+
+The backtest prints its own caveat, and it is the one that matters: real
+allocations are rationed in exactly the hot deals a model would pick
+(Rock's 1986 winner's curse, the theory this project's text features
+test), so any backtest return is an upper bound on what an outside
+investor would earn.
+
+![Permutation test](reports/figures/permutation_test.png)
+![Walk-forward](reports/figures/walk_forward_r2os.png)
+![Allocation backtest](reports/figures/allocation_backtest.png)
+![Predicted vs actual](reports/figures/pred_vs_actual_gpr.png)
+
+*These charts come from the live dataset with corrected first-day
+returns (v21), regenerated with `--mode model`. One honest note on the
+last chart: the Gaussian Process's own 90% intervals are far too wide to
+be useful at this sample size (median width ~850 points, driven by a few
+deals with near-zero predicted uncertainty), so the plain leave-one-out
+conformal interval (~165 points wide) is the one worth quoting.*
 
 ## IMPORTANT — network constraint in this build environment
 
@@ -133,9 +295,9 @@ not onto "these were on the S-1 and were easy to extract":
   sentiment/tone features are testing — not "text sentiment predicts
   stock returns" in some generic sense.
 
-Framed this way, `riskfactors_lm_net_tone` showing up as the largest Lasso
-coefficient is a theoretically motivated hypothesis with weak, fragile
-empirical support at this sample size (see the robustness caveat below) —
+Framed this way, `riskfactors_lm_net_tone` (the largest Lasso coefficient
+before v21; on corrected data `price_revision_pct` is) is a theoretically
+motivated hypothesis with weak, fragile empirical support at this sample size (see the robustness caveat below) —
 not a novel discovery. That is a meaningfully different, more defensible
 claim, and it is the one this project actually makes.
 
@@ -146,7 +308,10 @@ project, because a reviewer who finds them on their own instead of being
 told costs more credibility than the result itself is worth:
 
 1. **The headline text-sentiment finding is not robust to 5 companies.**
-   `riskfactors_lm_net_tone`'s correlation with day1_return is nominally
+   (Pre-v21 numbers, kept for the record; on the corrected target the
+   effect is weaker still: r=-0.329, p=0.088 across all 28, and r=-0.230,
+   p=0.291 once the 5 companies full Ridge misses most are excluded.)
+   `riskfactors_lm_net_tone`'s correlation with day1_return was nominally
    significant across all 28 companies (Pearson r=-0.424, p=0.024), but
    drops to r=-0.236, p=0.277 — no longer significant — once the 5
    companies the model's own predictions miss by the most (PTON, ABNB,
@@ -157,12 +322,11 @@ told costs more credibility than the result itself is worth:
    feature as a plausible, theoretically motivated candidate (see above),
    not a confirmed finding.
 2. **LOOCV performance does not transfer across market regimes.** Leaving
-   out one company at a time (LOOCV) shows positive Q² for every full
-   model. Leaving out one entire market regime at a time — a harder,
-   more honest stand-in for out-of-time testing, see `model.py`'s
-   `leave_one_regime_out_predict` — makes every model, including the
-   baseline, go Q²-negative (full Ridge: +0.095 -> -0.686; baseline OLS:
-   +0.034 -> -1.259). The LOOCV numbers describe interpolation within a
+   out one entire market regime at a time (a harder, more honest
+   stand-in for out-of-time testing, see `model.py`'s
+   `leave_one_regime_out_predict`) makes both linear models collapse
+   (v23 corrected data: full Ridge -0.197 -> -1.483; baseline OLS
+   +0.161 -> -0.691). The LOOCV numbers describe interpolation within a
    market environment the model has partly seen; they say nothing about a
    genuinely new regime shift, and right now the honest answer to "would
    this generalize to the next unseen regime" is no.
@@ -171,18 +335,21 @@ told costs more credibility than the result itself is worth:
    cost-sensitive detector, an isolation forest, and 20 ranked Lasso
    coefficients, all computed from the same 28-row sample. With that many
    statistics drawn from one small sample, some of them will look
-   significant by chance alone even if nothing here is real. No
-   Bonferroni or FDR correction is applied anywhere in this codebase —
-   every p-value and every "positive Q²" claim above should be read with
-   that discount already applied mentally, not taken at face value.
+   significant by chance alone even if nothing here is real. The one
+   place this is checked is the headline permutation test: with 4 models
+   tested, the Bonferroni threshold is 0.05/4 = 0.0125, which the three
+   deal-terms models (p = 0.005) clear and full Ridge (p = 0.095) does
+   not. Everything else (classifier, detector, Lasso coefficients) is
+   uncorrected and should be read with that discount applied mentally.
 4. **The two v13 additions do not both work, and the README says so
    below, not just in a comment.** The Underwriter Price Breach Model's
    calibrated probabilities do NOT beat a naive "always predict the base
-   rate" baseline (Brier 0.260 vs. 0.168) and rank deals *worse* than
-   random (ROC-AUC 0.371) on the live n=28 run — a real negative result,
+   rate" baseline (Brier 0.278 vs. 0.168) and rank deals *worse* than
+   random (ROC-AUC 0.318) on the corrected v21 data — a real negative result,
    reported rather than hidden. The locally-adaptive prediction interval
-   correctly widens for higher-volatility deals in direction (Spearman
-   ρ = +0.31 between its `sigma_hat` and VIX level) but its *average*
+   widened for higher-volatility deals on the pre-v21 target (Spearman
+   ρ = +0.31 between its `sigma_hat` and VIX level), but on the corrected
+   v21 target that direction did not hold (ρ = -0.41), and its *average*
    width ends up wider than the simpler constant-width interval's,
    because at this sample size the finite-sample conformal correction is
    dominated by whichever single company's volatility model most
@@ -243,6 +410,9 @@ told costs more credibility than the result itself is worth:
    below — it produces a candidate list for manual review, not an
    auto-populated dataset.
 7. `src/model.py` — see "Methodology fixes" and "Models" below.
+8. `src/evaluation.py` — permutation test, walk-forward evaluation and
+   IPO allocation backtest (see "Evaluation" above); `src/figures.py`
+   draws the four charts from the same run's outputs.
 
 ## Methodology fixes (institutional-review pass)
 
@@ -326,9 +496,12 @@ review and fixed here:
   the exact same underlying draw (identical embeddings, deal features, and
   day1_return — verified column-by-column; only the 10 LM sentiment columns
   differed at all) came in with a correctly-parsed dictionary, and
-  full_Ridge's Q² recovered from **-0.429 to +0.116** — a full return to
-  healthy positive territory, isolated to fixing this one bug. Lasso
-  (-0.737 → -0.538) and ElasticNet (-0.992 → -0.327) improved substantially
+  full_Ridge's Q² recovered from **-0.429 to +0.116** on that run's
+  target. (v21 update: recomputed on the corrected first-day returns, the
+  same comparison gives **-0.502 to -0.197**: the fix still improves all
+  three linear models, but the full text model stays below zero, so the
+  pre-v21 "back to positive" reading no longer holds.) On the pre-v21
+  target, Lasso (-0.737 → -0.538) and ElasticNet (-0.992 → -0.327) improved substantially
   but stayed Q²-negative even with the dictionary fixed — that remainder is
   the ordinary small-n L1 instability point 10 documents, genuinely
   separate from this bug rather than explained away by it. Net lesson for
@@ -368,10 +541,10 @@ review and fixed here:
    its OWN market regime, so it says nothing about whether the model
    would work in a genuinely new regime it has never seen. This instead
    holds out an entire regime (all of `hot_2020_2021`, say) and predicts
-   it from a model trained on every other regime. On the live n=28 run
-   this is much worse than LOOCV: full Ridge's Q² goes from +0.095
-   (LOOCV) to **-0.686** (leave-one-regime-out); baseline OLS goes from
-   +0.034 to **-1.259**. That gap is reported explicitly rather than
+   it from a model trained on every other regime. On the corrected v21
+   data this is much worse than LOOCV: full Ridge's Q² goes from -0.197
+   (LOOCV) to **-1.483** (leave-one-regime-out); baseline OLS goes from
+   +0.161 to **-0.691**. That gap is reported explicitly rather than
    buried, because it is the honest answer to "would this have worked on
    IPOs from a market environment the model had never priced through" —
    and the answer, right now, is no. Per-regime breakdown is also
@@ -385,10 +558,13 @@ review and fixed here:
    split-conformal correction, not a plain empirical quantile), rather
    than pulling in an external conformal-prediction library for a
    technique this simple to implement from infrastructure already in this
-   codebase. On the live n=28 run, a nominal 90% interval for full Ridge
-   achieves ~96% empirical coverage — checked empirically, not asserted —
-   with an average width of roughly **±100 percentage points** of
-   day1_return. That width is itself the honest finding: this model can
+   codebase. On the corrected v24 run, a nominal 90% interval for full
+   Ridge achieves 92.9% empirical coverage (26 of 28), checked
+   empirically, not asserted, with an average width of **±81 percentage
+   points** of day1_return; for the GP the same construction gives 92.9%
+   and about ±56 points. (Up to v23 an off-by-one in the quantile made
+   every interval one order statistic too wide, which is where the
+   earlier 96% coverage came from.) That width is itself the honest finding: this model can
    bound the tails, not pin down a specific IPO's return. Coverage is
    also stress-tested under regime-based (not row-based) calibration —
    the harder version of the same exchangeability question raised by
@@ -432,9 +608,9 @@ review and fixed here:
    flag in item 11 below. Deliberately uses an **unweighted** logistic
    regression (unlike the abandoned classifier in item 11's history),
    since class weighting would distort exactly what these scoring rules
-   measure. **Honest result**: on the live n=28 run this does **not** beat
+   measure. **Honest result**: on the corrected v21 data this does **not** beat
    the naive "always predict the sample base rate" baseline on Brier score
-   (0.260 vs. 0.168), log-loss (1.535 vs. 0.520), *or* ROC-AUC (0.371 —
+   (0.278 vs. 0.168), log-loss (1.46 vs. 0.520), *or* ROC-AUC (0.318 —
    *worse* than random ranking). Reported plainly rather than hidden: a
    calibrated-probability breach model is not yet a genuine no-signal-vs-
    signal question this sample can answer either way. A more heavily
@@ -444,8 +620,8 @@ review and fixed here:
    external upgrade spec — was tested and **rejected**, not shipped: with
    only 6 positive cases in the full sample, isotonic calibration's own
    internal cross-validation leaves as few as 1–2 positive examples per
-   internal fold, and this made every metric *worse* (ROC-AUC 0.371 →
-   0.197, log-loss 1.09 vs. ~0.52 naive) rather than merely adding noise —
+   internal fold, and this made every metric *worse* (pre-v21 target:
+   ROC-AUC 0.371 → 0.197, log-loss 1.09 vs. ~0.52 naive) rather than merely adding noise —
    isotonic calibration is a monotonic transform of a classifier's own
    scores and cannot manufacture ranking signal that isn't there, and
    `CalibratedClassifierCV`'s internal ensembling of per-fold base-model
@@ -458,7 +634,7 @@ review and fixed here:
    dimension, fit via marginal-likelihood optimization, reported as an
    **additional** comparison alongside item 1's models, not a replacement
    for full Ridge. **Deliberately scoped to the 6 baseline features only**
-   — this was decided by testing, not assumption: the same GP tried on 14
+   — this was decided by testing (on the pre-v21 target), not assumption: the same GP tried on 14
    features (baseline + extra deal/text features, no embeddings) got
    *worse* (Q² dropped to -0.164), and tried on the full ~32-dimensional
    PCA-compressed feature space Ridge uses, it was worse still (Q² -0.075
@@ -517,10 +693,11 @@ review and fixed here:
     be a genuine no-signal result at this sample size, not a bug, since its
     LOOCV probabilities for the real broken deals never crossed 0.5 even
     after being handed the full feature set. The regression-sign approach
-    catches 4 of 6 actual broken deals with 1 false alarm on the n=28 live
-    run (recall=0.67, precision=0.80) by reusing the regression model's
-    already-demonstrated real signal instead of fitting a fresh, data-starved
-    classifier.
+    showed recall=0.67, precision=0.80 on the pre-v21 (partly wrong)
+    target. On the corrected first-day closes it catches 1 of 6 broken
+    deals with 6 false alarms (recall 0.17, precision 0.14), and under its
+    own 5:1 cost (31) it does worse than flagging every deal (22). It is
+    kept as a documented negative result, not a usable detector.
 12. **Isolation Forest anomaly detection** — unsupervised, fold-safe
     detection of deals whose fundamentals alone (no return data) diverge
     from the sample's typical profile, checked against actual broken deals
@@ -543,6 +720,9 @@ review and fixed here:
     already Q²-negative that day. That rules out "bad alpha choice" as the
     explanation; it's the already-documented small-n instability (item 1)
     being larger than usual on that specific data draw, not a new bug, and
+    (v21 note: those numbers predate the first-day price correction; on
+    the corrected data no Ridge alpha in the grid is positive either, best
+    -0.040 at alpha=20, while Lasso's best is +0.009 at alpha=0.1), and
     not something re-tuning would have fixed.
 15. **Broken-deal-detector dependency note** — item 9's cost-sensitive
     detector has no model of its own; it thresholds full Ridge's LOOCV
@@ -626,7 +806,34 @@ one-line summary. Briefly:
   output and was mistaken for a hang.
 - **v19** — used two live-run datasets that differed in only the 10 LM
   sentiment columns to confirm, not just suspect, the v17 fix's causal
-  impact on full_Ridge's Q2 (-0.429 → +0.116 on the same draw).
+  impact on full_Ridge's Q2 (-0.429 → +0.116 on the same draw; pre-v21
+  target, -0.502 → -0.197 once recomputed on the corrected returns).
+- **v20** — evaluation layer: a permutation test on Q2 (is the signal
+  distinguishable from noise?), chronological walk-forward evaluation
+  scored against the historical mean (Campbell-Thompson R2_OS), and an
+  IPO allocation backtest with its own permutation p-value; four charts;
+  `--mode model` to re-analyse an existing dataset without the 45-minute
+  embedding step; CI on every push; 34 tests.
+- **v21** found and fixed a target-variable bug: 21 of 28 downloaded
+  first-day closes came from a later trading day, because free price
+  history doesn't always start on the IPO date. Prices are now accepted
+  only if dated on the IPO date, and a hand-entered first-day close takes
+  priority. On the corrected data, deal and market features carry real
+  signal (GPR-ARD Q2 +0.43, beats noise at p=0.005, walk-forward R2_OS
+  +0.35; v23 re-check: +0.45, +0.23) while the text-heavy model does not. Also: LightGBM made
+  single-threaded (28x faster at this data size, identical results) and
+  added to the permutation and walk-forward tests; 36 tests.
+- **v23** checked the 28 hand-entered first-day closes against news
+  sources (24 confirmed, 3 corrected, 4 still open) and re-ran everything:
+  GPR Q2 +0.45, walk-forward +0.23, and the real-time trading rule's edge
+  fell to +5.8 points (p = 0.173), so it is no longer claimed. Added
+  robustness checks (drop the top pops, bootstrap intervals, log and rank
+  targets, Bonferroni line), and the frozen-spec holdout harness with its
+  data-collection guide; 51 tests.
+- **v22** brought every remaining number in the README body and the
+  `model.py` docstrings in line with v21: regime test, breach model,
+  multiple-testing note and VIX-interval direction now quote the
+  corrected data, and figures that predate v21 are labelled as such.
 
 This deliberately stops short of an auto-populated dataset. Offer price,
 filing range, primary/secondary share split, shares outstanding, lead

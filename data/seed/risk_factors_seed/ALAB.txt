@@ -1,0 +1,11 @@
+Risk Factors. We have a history of losses and may not achieve or sustain profitability in
+the future. Our revenue is highly concentrated among a small number of customers in the
+data-center and cloud-infrastructure industry, and the loss of any key customer could
+materially harm our results of operations. We depend on a limited number of third-party
+semiconductor foundries to manufacture our products, and any disruption to this
+manufacturing capacity could impair our ability to meet customer demand. Our industry is
+characterized by rapid technological change, and our success depends on our ability to
+develop new products that keep pace with evolving data-center connectivity standards and AI
+infrastructure requirements. We face intense competition from larger, well-capitalized
+semiconductor companies. Our operating results may fluctuate significantly from period to
+period due to the timing and size of customer orders.

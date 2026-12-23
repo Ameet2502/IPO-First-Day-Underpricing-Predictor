@@ -1,0 +1,22 @@
+ticker,ipo_date,is_tech,offer_price,shares_offered,shares_outstanding_post,lead_underwriters,vc_backed,filing_range_low,filing_range_high,vix_level,day1_close,status_notes
+CHA,2025-04-17,0,28.0,14683991,183549892.0,Citigroup;Morgan Stanley;Deutsche Bank;CICC,1,26.0,28.0,,,"ADS price and ADS count; post = Class A + Class B, computed"
+AII,2025-05-08,0,16.0,6875000,19581828.0,Keefe Bruyette & Woods;Piper Sandler;William Blair,0,15.0,17.0,,,"post shares from summary, unverified"
+ETOR,2025-05-14,0,52.0,11923018,81915536.0,Goldman Sachs;Jefferies;UBS;Citigroup,1,46.0,50.0,,,post shares unverified verbatim
+HNGE,2025-05-22,0,32.0,13666000,78015947.0,Morgan Stanley;Barclays;BofA Securities,1,28.0,32.0,,,"post = Class A + Class B common; 2,581,837 Series E preferred excluded; Tiger Global holder"
+MNTN,2025-05-22,1,16.0,11700000,76959504.0,Morgan Stanley;Citigroup;Evercore ISI,1,14.0,16.0,,,"exchange holders include Greycroft, Bonfire Ventures, Baroda Ventures"
+CRCL,2025-06-05,0,31.0,34000000,222540115.0,J.P. Morgan;Citigroup;Goldman Sachs,1,27.0,28.0,,,"priced above range, upsized"
+OMDA,2025-06-06,0,19.0,7900000,55744340.0,Morgan Stanley;Goldman Sachs;J.P. Morgan,1,18.0,20.0,,,
+ASIC,2025-06-11,0,17.0,6666667,47066674.0,J.P. Morgan;Barclays;Citigroup,0,14.0,16.0,,,priced above range
+VOYG,2025-06-11,0,31.0,12348387,56288534.0,Morgan Stanley;J.P. Morgan;Barclays,1,26.0,29.0,,,"S-1/A base 11,000,000; is_tech judgment (defense/space)"
+CHYM,2025-06-12,0,27.0,32000000,364421538.0,Morgan Stanley;Goldman Sachs;J.P. Morgan,1,24.0,26.0,,,"fintech, is_tech judgment"
+CAI,2025-06-18,0,21.0,23529412,277932779.0,BofA Securities;J.P. Morgan;Goldman Sachs;Citigroup,1,19.0,20.0,,,"diagnostics, is_tech judgment"
+SLDE,2025-06-18,0,17.0,24000000,124934085.0,Barclays;Morgan Stanley,0,15.0,17.0,,,base changed from 20.0M (S-1/A) to 24.0M
+CARL,2025-07-23,0,15.0,6700000,26516274.0,BofA Securities;Goldman Sachs;Piper Sandler,1,14.0,16.0,,,"B Capital, USV indicated interest; base proceeds $100.5M"
+NIQ,2025-07-23,1,21.0,50000000,295000000.0,J.P. Morgan;BofA Securities;UBS,0,20.0,24.0,,,"PE-backed (Advent, KKR)"
+MH,2025-07-24,0,17.0,24390000,191001519.0,Goldman Sachs;BMO;J.P. Morgan,0,19.0,22.0,,,priced below range; post shares wording ambiguous
+ARX,2025-07-24,0,21.0,34461152,219986563.0,Morgan Stanley;Goldman Sachs;BMO,0,18.0,20.0,,,"priced above range, upsized"
+FIG,2025-07-31,1,33.0,36937080,487460903.0,Morgan Stanley;Goldman Sachs;Allen & Company,1,25.0,28.0,,,S-1/A amendment 1; may not be last
+FLY,2025-08-07,0,45.0,19296000,143648992.0,Goldman Sachs;J.P. Morgan;Jefferies,0,41.0,43.0,,,"aerospace, is_tech judgment"
+WYFI,2025-08-07,1,17.0,9375000,36418749.0,B. Riley;Needham;Macquarie,0,15.0,17.0,,,post shares derived from 8-K; borderline tech
+HTFL,2025-08-08,0,19.0,16666667,80616619.0,J.P. Morgan;Morgan Stanley;Piper Sandler,1,17.0,18.0,,,"AI diagnostics, is_tech judgment"
+MIAX,2025-08-14,0,23.0,15000000,79435326.0,J.P. Morgan;Morgan Stanley;Piper Sandler,0,19.0,21.0,,,Warburg Pincus financing; post shares summary

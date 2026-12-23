@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "frozen_at_utc": "2026-11-20T08:54:01+00:00",
+  "model": "GaussianProcessRegressor, Matern(nu=2.5, ARD) + White noise, StandardScaler on X",
+  "features": [
+    "log_gross_proceeds",
+    "is_tech",
+    "vc_backed",
+    "share_overhang",
+    "vix_level",
+    "price_revision_pct"
+  ],
+  "kernel": "1**2 * Matern(length_scale=[1, 1, 1, 1, 1, 1], nu=2.5) + WhiteKernel(noise_level=1)",
+  "n_restarts_optimizer": 5,
+  "normalize_y": true,
+  "random_state": 42,
+  "target": "day1_return = (day1_close - offer_price) / offer_price",
+  "training_data": {
+    "n": 28,
+    "tickers": [
+      "ABNB",
+      "AFRM",
+      "ALAB",
+      "ARM",
+      "AS",
+      "BIRK",
+      "BMBL",
+      "CART",
+      "CAVA",
+      "CHWY",
+      "CPNG",
+      "CRBG",
+      "CRWV",
+      "DASH",
+      "DUOL",
+      "HOOD",
+      "KVUE",
+      "KVYO",
+      "MBLY",
+      "ONON",
+      "PATH",
+      "PTON",
+      "RDDT",
+      "RIVN",
+      "SNOW",
+      "TPG",
+      "UBER",
+      "VG"
+    ],
+    "data_sha256": "0c2d0346013119e79a40093198c5d8d05c915f487412cd472f55e1fe94fe58b1"
+  },
+  "holdout_inclusion_rule": "Every US-listed IPO whose first trading date is after the last training deal (2025-03-28), with gross proceeds of at least $100 million, in order of first trading date. Exclude SPACs, closed-end funds and trusts, direct listings and uplistings. A deal may be left out only if its deal terms cannot be sourced from the 424B4 and S-1/A, and the reason is logged in data/holdout/exclusions.csv; the reason may not refer to the deal's first-day return.",
+  "benchmark": "mean first-day return of the training deals",
+  "success_criteria": {
+    "minimum_holdout_deals": 15,
+    "primary": "R2_OS > 0 against the training-set mean benchmark",
+    "secondary": "Spearman rho between predicted and actual return > 0, one-sided p < 0.05",
+    "pass_rule": "primary AND secondary on at least the minimum number of deals",
+    "reporting": "Report the result whatever it is. No re-tuning after scoring."
+  },
+  "spec_sha256": "864fa0dbf3b001a5a6f7542539845847b7356c1a215571e5230790a68b9a1ae9"
+}

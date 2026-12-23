@@ -1,0 +1,450 @@
+{
+  "generated_at_utc": "2026-12-23T13:48:20+00:00",
+  "model_id": "gp6-v1-864fa0db-20261223T134817Z",
+  "mode": "replay (not live, logs untouched)",
+  "source": "data/holdout/holdout_primary_20.csv",
+  "metrics": {
+    "n_scored": 20,
+    "min_deals_for_verdict": 15,
+    "triggers": [
+      "input drift on log_gross_proceeds: PSI 4.46 above 0.25 (permutation p 0.001)",
+      "input drift on share_overhang: PSI 1.24 above 0.25 (permutation p 0.047)"
+    ],
+    "watch": [],
+    "r2_os_vs_training_mean": 0.2892851968173039,
+    "mae_model": 0.25537522959847136,
+    "mae_benchmark": 0.35959799172880824,
+    "spearman_rho": 0.7968399546947634,
+    "spearman_one_sided_p": 1.3038810473434448e-05,
+    "interval_coverage_window": 0.9,
+    "ood_share_window": 0.15,
+    "caution_or_worse_share_window": 0.35,
+    "psi_window": {
+      "log_gross_proceeds": 4.45976434056003,
+      "is_tech": 0.0012430196712804244,
+      "vc_backed": 0.07026990510446611,
+      "share_overhang": 1.244163871684294,
+      "vix_level": 0.5241747015059642,
+      "price_revision_pct": 0.40529362877170255
+    },
+    "psi_p_value": {
+      "log_gross_proceeds": 0.001,
+      "is_tech": 1.0,
+      "vc_backed": 0.552,
+      "share_overhang": 0.047,
+      "vix_level": 0.155,
+      "price_revision_pct": 0.251
+    },
+    "window_size": 20,
+    "recommended_status": "REVIEW"
+  },
+  "refused": [],
+  "pairs": [
+    {
+      "ticker": "CHA",
+      "first_trade_date": "2025-04-17",
+      "predicted_return": 0.1678642857142858,
+      "interval_90": [
+        -0.4006714285714287,
+        0.7363999999999999
+      ],
+      "actual_return": 0.15857142857142859,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 19.834473,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 11.5,
+        "vix_level": 29.65,
+        "price_revision_pct": 0.037037
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "AII",
+      "first_trade_date": "2025-05-08",
+      "predicted_return": 0.03550000000000009,
+      "interval_90": [
+        -0.5330375,
+        0.6040375
+      ],
+      "actual_return": 0.05624999999999991,
+      "domain_level": "OUT_OF_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 18.515991,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 1.848266,
+        "vix_level": 22.48,
+        "price_revision_pct": 0.0
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "ETOR",
+      "first_trade_date": "2025-05-14",
+      "predicted_return": 0.47961923076923085,
+      "interval_90": [
+        -0.08891730769230766,
+        1.0481557692307693
+      ],
+      "actual_return": 0.28846153846153855,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.245225,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 5.870369,
+        "vix_level": 18.620001,
+        "price_revision_pct": 0.083333
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "HNGE",
+      "first_trade_date": "2025-05-22",
+      "predicted_return": 0.3294718750000001,
+      "interval_90": [
+        -0.23906562499999995,
+        0.8980062499999999
+      ],
+      "actual_return": 0.17375000000000007,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 19.896157,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 4.708762,
+        "vix_level": 20.280001,
+        "price_revision_pct": 0.066667
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "MNTN",
+      "first_trade_date": "2025-05-22",
+      "predicted_return": 0.32946875,
+      "interval_90": [
+        -0.23906875000000005,
+        0.8980062499999999
+      ],
+      "actual_return": 0.6475,
+      "domain_level": "CAUTION",
+      "features": {
+        "log_gross_proceeds": 19.047688,
+        "is_tech": 1.0,
+        "vc_backed": 1.0,
+        "share_overhang": 5.577735,
+        "vix_level": 20.280001,
+        "price_revision_pct": 0.066667
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "CRCL",
+      "first_trade_date": "2025-06-05",
+      "predicted_return": 0.8668645161290323,
+      "interval_90": [
+        0.2983290322580645,
+        1.4354032258064517
+      ],
+      "actual_return": 1.6848387096774196,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.775858,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 5.545298,
+        "vix_level": 18.48,
+        "price_revision_pct": 0.127273
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "OMDA",
+      "first_trade_date": "2025-06-06",
+      "predicted_return": 0.035378947368420954,
+      "interval_90": [
+        -0.5331578947368422,
+        0.6039157894736842
+      ],
+      "actual_return": 0.21052631578947367,
+      "domain_level": "CAUTION",
+      "features": {
+        "log_gross_proceeds": 18.826812,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 6.056246,
+        "vix_level": 16.77,
+        "price_revision_pct": 0.0
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "ASIC",
+      "first_trade_date": "2025-06-11",
+      "predicted_return": 0.525064705882353,
+      "interval_90": [
+        -0.04347058823529415,
+        1.0936
+      ],
+      "actual_return": 0.45176470588235285,
+      "domain_level": "OUT_OF_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 18.545844,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 6.060001,
+        "vix_level": 17.26,
+        "price_revision_pct": 0.133333
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "VOYG",
+      "first_trade_date": "2025-06-11",
+      "predicted_return": 0.8668645161290323,
+      "interval_90": [
+        0.2983290322580645,
+        1.4354
+      ],
+      "actual_return": 0.8219354838709676,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 19.763023,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 3.558371,
+        "vix_level": 17.26,
+        "price_revision_pct": 0.127273
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "CHYM",
+      "first_trade_date": "2025-06-12",
+      "predicted_return": 0.44676666666666676,
+      "interval_90": [
+        -0.12176666666666669,
+        1.015303703703704
+      ],
+      "actual_return": 0.37444444444444436,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.577083,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 10.388173,
+        "vix_level": 18.02,
+        "price_revision_pct": 0.08
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "CAI",
+      "first_trade_date": "2025-06-18",
+      "predicted_return": 0.41741428571428574,
+      "interval_90": [
+        -0.1511190476190476,
+        0.9859523809523809
+      ],
+      "actual_return": 0.33333333333333326,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.018284,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 10.812143,
+        "vix_level": 20.139999,
+        "price_revision_pct": 0.076923
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "SLDE",
+      "first_trade_date": "2025-06-18",
+      "predicted_return": 0.27502352941176467,
+      "interval_90": [
+        -0.29351176470588225,
+        0.8435588235294116
+      ],
+      "actual_return": 0.19117647058823528,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 19.826778,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 4.205587,
+        "vix_level": 20.139999,
+        "price_revision_pct": 0.0625
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "CARL",
+      "first_trade_date": "2025-07-23",
+      "predicted_return": 0.03537999999999997,
+      "interval_90": [
+        -0.5331533333333334,
+        0.60392
+      ],
+      "actual_return": -0.033333333333333326,
+      "domain_level": "OUT_OF_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 18.425668,
+        "is_tech": 0.0,
+        "vc_backed": 1.0,
+        "share_overhang": 2.957653,
+        "vix_level": 15.37,
+        "price_revision_pct": 0.0
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "NIQ",
+      "first_trade_date": "2025-07-23",
+      "predicted_return": -0.03932380952380954,
+      "interval_90": [
+        -0.6078571428571429,
+        0.5292142857142859
+      ],
+      "actual_return": -0.09476190476190471,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.772056,
+        "is_tech": 1.0,
+        "vc_backed": 0.0,
+        "share_overhang": 4.9,
+        "vix_level": 15.37,
+        "price_revision_pct": -0.045455
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "MH",
+      "first_trade_date": "2025-07-24",
+      "predicted_return": 0.12298235294117643,
+      "interval_90": [
+        -0.4455529411764706,
+        0.6915176470588236
+      ],
+      "actual_return": 0.0,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 19.842897,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 6.831141,
+        "vix_level": 15.39,
+        "price_revision_pct": -0.170732
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "ARX",
+      "first_trade_date": "2025-07-24",
+      "predicted_return": 0.43073809523809525,
+      "interval_90": [
+        -0.13779523809523808,
+        0.9992761904761904
+      ],
+      "actual_return": 0.26190476190476186,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.399866,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 5.38361,
+        "vix_level": 15.39,
+        "price_revision_pct": 0.105263
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "FIG",
+      "first_trade_date": "2025-07-31",
+      "predicted_return": 0.4375424242424242,
+      "interval_90": [
+        -0.13099393939393944,
+        1.0060757575757577
+      ],
+      "actual_return": 2.5,
+      "domain_level": "CAUTION",
+      "features": {
+        "log_gross_proceeds": 20.921234,
+        "is_tech": 1.0,
+        "vc_backed": 1.0,
+        "share_overhang": 12.197061,
+        "vix_level": 16.719999,
+        "price_revision_pct": 0.245283
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "FLY",
+      "first_trade_date": "2025-08-07",
+      "predicted_return": 0.3054133333333333,
+      "interval_90": [
+        -0.26312222222222215,
+        0.8739488888888887
+      ],
+      "actual_return": 0.34111111111111114,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 20.582071,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 6.444496,
+        "vix_level": 16.57,
+        "price_revision_pct": 0.071429
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "WYFI",
+      "first_trade_date": "2025-08-07",
+      "predicted_return": 0.27502352941176467,
+      "interval_90": [
+        -0.29351176470588225,
+        0.8435588235294116
+      ],
+      "actual_return": -0.045882352941176485,
+      "domain_level": "CAUTION",
+      "features": {
+        "log_gross_proceeds": 18.88677,
+        "is_tech": 1.0,
+        "vc_backed": 0.0,
+        "share_overhang": 2.884667,
+        "vix_level": 16.57,
+        "price_revision_pct": 0.0625
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    },
+    {
+      "ticker": "MIAX",
+      "first_trade_date": "2025-08-14",
+      "predicted_return": 0.5624434782608696,
+      "interval_90": [
+        -0.006091304347826121,
+        1.1309782608695653
+      ],
+      "actual_return": 0.3365217391304347,
+      "domain_level": "IN_DOMAIN",
+      "features": {
+        "log_gross_proceeds": 19.659055,
+        "is_tech": 0.0,
+        "vc_backed": 0.0,
+        "share_overhang": 4.295688,
+        "vix_level": 14.83,
+        "price_revision_pct": 0.15
+      },
+      "model_id": "gp6-v1-864fa0db-20261223T134817Z"
+    }
+  ],
+  "domain_counts": {
+    "IN_DOMAIN": 13,
+    "CAUTION": 4,
+    "OUT_OF_DOMAIN": 3
+  },
+  "recommended_status": "REVIEW"
+}

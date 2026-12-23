@@ -7,3 +7,7 @@ data/raw/s1_text.jsonl
 # superseded report exports + raw live-run dumps kept for reference only;
 # see archive/README.md
 archive/
+
+# production layer state: created on each machine by `python -m src.production register`
+models/
+logs/

@@ -166,8 +166,9 @@ Kenvue, Amer Sports, Astera Labs, Venture Global, and CoreWeave against
 their actual SEC filings). Step 9 below needs to be re-run against this
 larger `ipo_list.csv`/`deal_characteristics.csv` to fetch live market
 data and S-1 text for the 10 new tickers and produce updated model
-results — nothing in this repo's `reports/` or `data/processed/` folders
-reflects the n=28 sample yet.
+results. The `reports/` and `data/processed/` files committed in this
+repo come from `--mode seed` (placeholder numbers, watermarked charts);
+real results come from your own live run.
 
 If you want to double-check any number yourself, or you're adding new
 companies beyond the original 18 (see "Scaling past 18 companies" at the
@@ -181,19 +182,60 @@ against the source filings.
 python -m src.run_pipeline --mode live
 ```
 
-This will fetch the VIX series from FRED and daily stock prices from
-Stooq for each ticker, then rebuild the dataset and refit the models —
-all printed to your screen, same format as the seed run you saw earlier.
+This fetches the VIX series and daily stock prices for each ticker,
+embeds the S-1 text with FinBERT (the slow part: about 45 minutes on a
+laptop or Colab CPU, with a progress line per company), rebuilds the
+dataset, refits every model, and then runs the evaluation layer:
+
+- a permutation test (is each model's Q2 better than shuffled noise?),
+- a walk-forward test (each IPO predicted only from earlier IPOs),
+- an IPO allocation backtest (would subscribing to the model's picks
+  have beaten subscribing to everything?),
+- and four charts in `reports/figures/`.
+
+The evaluation adds roughly 3-5 minutes. Add `--skip-evaluation` to
+leave it out, or `--permutations 999` for a finer p-value.
 
 ## Step 10 — Send it back to me
 
-Zip up the whole `ipo_underpricing` folder again (right-click → "Compress"
-or "Send to > Compressed folder" on Windows; right-click → "Compress" on
-Mac) and attach the new zip in our conversation. I'll pick up from there —
-re-check the extracted text, sanity-check the numbers, and move on to the
-write-up with real results instead of seed placeholders.
+You only need three things, not the whole folder:
+`data/processed/ipo_dataset.csv`, everything in `reports/`, and the
+console output. Zip those and attach the zip in our conversation.
+
+## Step 11 — Re-analyse in seconds, without re-running anything
+
+Once `data/processed/ipo_dataset.csv` exists from a live run, every model,
+test and chart can be re-run on it in about a minute, with no internet
+and no FinBERT step:
+
+```
+python -m src.run_pipeline --mode model --dataset data/processed/ipo_dataset.csv
+```
+
+Use this whenever the modelling code changes. The 45-minute live run only
+needs repeating when the underlying data changes (new companies, a fixed
+filing parser).
 
 ---
+
+## Running in Google Colab instead
+
+1. Upload the project zip in the Colab file panel, then run:
+   ```
+   !unzip -q ipo_underpricing_repo.zip && cd ipo_underpricing && pip install -q -r requirements.txt
+   ```
+2. Set your email in `src/edgar_fetch.py` (Step 5), upload the
+   Loughran-McDonald CSV to `data/raw/` (Step 7), then:
+   ```
+   %cd ipo_underpricing
+   !python -m src.edgar_fetch --all
+   !python -m src.run_pipeline --mode live
+   ```
+3. Download the results:
+   ```
+   !zip -qr results.zip data/processed/ipo_dataset.csv reports
+   ```
+   then right-click `results.zip` in the file panel and choose Download.
 
 ## If something breaks
 

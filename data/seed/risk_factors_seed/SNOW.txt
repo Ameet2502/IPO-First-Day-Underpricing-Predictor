@@ -1,0 +1,9 @@
+Risk Factors. We have a limited operating history and have incurred significant
+operating losses in the past, and we may not achieve or maintain profitability in the
+future. Our recent rapid growth may not be indicative of future growth, and if we are not
+able to sustain our revenue growth rate, our business and results of operations could be
+adversely affected. Our platform integrates with cloud infrastructure providers, and any
+disruption to our relationships with these providers could adversely affect our business.
+The market for cloud data platforms is new and evolving, and if it does not develop as we
+expect, our business could be harmed. If we fail to manage our growth effectively, our
+business, operating results, and financial condition could be adversely affected.

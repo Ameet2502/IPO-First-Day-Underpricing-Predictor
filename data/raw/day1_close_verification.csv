@@ -1,0 +1,29 @@
+ticker,entered_close,status,evidence,source_url
+ABNB,144.71,exact,Skift: at $144.71,https://skift.com/2020/12/10/airbnb-share-price-more-than-doubles-in-first-day-of-historic-public-debut
+DASH,189.51,pct_consistent,UPI: ended day up 85% (entered = +85.8%),https://www.upi.com/amp/Top_News/US/2020/12/09/DoorDash-stock-soars-85-on-NYSE-after-initial-public-offering/9161607518628/
+SNOW,253.93,exact,Crunchbase: closed first day at $253.93,https://news.crunchbase.com/public/these-were-the-biggest-winners-in-snowflakes-record-busting-ipo/
+AFRM,97.24,exact,Reuters: ended first day at $97.24,https://ca.investing.com/news/stock-market-news/update-1max-levchins-affirm-surges-85-in-nasdaq-debut-2331515
+BMBL,70.31,pct_consistent,CNBC: closed up 63.5% (entered = +63.5%),https://www.cnbc.com/amp/2021/02/11/bumble-ipo-bmbl-starts-trading-on-nasdaq.html
+PATH,69.0,exact,TechCrunch: closed at precisely $69,https://techcrunch.com/2021/04/21/as-uipath-closes-above-its-final-private-valuation-cfo-ashim-gupta-discusses-his-companys-path-to-market
+CPNG,49.25,pct_consistent,Caproasia: rises 41% on day 1 (page tail reportedly says closing at $49.25),https://www.caproasia.com/2021/03/12/south-korea-e-commerce-giant-coupang-ipo-on-nyse-rises-41-on-day-1/
+HOOD,34.82,exact,Bloomberg Law: closed at $34.82,https://news.bloomberglaw.com/securities-law/robinhood-loses-more-ground-in-trading-debut-after-muted-ipo
+RIVN,100.73,exact,Shacknews: the stock closed at $100.73,https://shacknews.com/article/127623/rivian-rivn-stock-closes-at-10073-share-on-ipos-first-day-of-trading
+MBLY,28.97,exact,IPOScoop: close at $28.97 (+37.95%),https://www.iposcoop.com/the-ipo-buzz-mobileye-prices-ipo-at-21-1-above-range
+CRBG,20.73,corrected,"BNN Bloomberg: closed at $20.73 (was entered as 20.45, corrected v23). Note: ipo_list date is the pricing date (Sep 14); trading began Sep 15.",https://www.bnnbloomberg.ca/aig-s-corebridge-falls-in-debut-after-year-s-biggest-us-ipo-1.1819413.amp.html
+TPG,32.1,unverified,Sources give only open $33 and intraday gains; close 32.10 not confirmed,
+ARM,63.59,exact,IPOScoop: close at $63.59,https://www.iposcoop.com/the-ipo-buzz-arm-holdings-arm-prices-ipo-at-51-high-end/
+CART,33.7,pct_consistent,CNBC via NBC: closed up 12% (entered = +12.3%),https://www.nbcnewyork.com/news/business/money-report/klaviyo-jumps-23-in-nyse-debut-after-software-vendor-priced-ipo-at-30/4696438/
+KVYO,32.76,exact,NBC: closed at $32.76,https://www.nbcnewyork.com/news/business/money-report/klaviyo-jumps-23-in-nyse-debut-after-software-vendor-priced-ipo-at-30/4696438/
+BIRK,40.2,pct_consistent,Headline: closed down 13% (entered = -12.6%),https://abc17news.com/category/cnn-opinion/page/122
+CAVA,43.78,exact,"IPOScoop: closed at $43.78, +99.0%",https://www.iposcoop.com/the-ipo-buzz-a-mediterranean-moonshot/
+RDDT,50.44,exact,Forge: closing price of $50.44,https://forgeglobal.com/insights/blog/ipo-listing-reddit-strong-first-day-performance
+UBER,41.57,conflict,"Entrepreneur says $41.52 (-7.7%); entered $41.57 (-7.6%); 0.1% apart, needs a second source",https://www.entrepreneur.com/article/333604
+CHWY,34.99,pct_consistent,Renaissance: first day pop of 59% (entered = +59.0%),https://www.renaissancecapital.com/IPO-Center/News/63679/us-ipo-weekly-recap-three-ipos-pop-more-than-50-percent-as-investors-go
+PTON,25.76,pct_consistent,PYMNTS: closes 11.2% below IPO price (entered = -11.2%),https://www.pymnts.com/news/ipo/2019/peloton-stock-backpedals-closes-percent-below-ipo-price/
+DUOL,139.01,exact,"Fortune: landed at $139.01 (was entered as 139.00, corrected v23)",https://fortune.com/2021/07/29/this-language-learning-company-soared-in-its-nasdaq-debut/
+ONON,35.0,corrected_rounded,Asiae: closed at $35 (+46%); downloaded bar said 36.02 (+50%); several outlets agree on ~46% (v23),https://view.asiae.co.kr/en/article/2021091613404505816
+KVUE,26.9,exact,IPOScoop: closing bell $26.90,https://www.iposcoop.com/?p=30973
+AS,,conflict_unresolved,"Downloaded bar 14.94 (+14.9%) in use. Sources disagree: Snowsports News close 17.25 (+32%), EqualOcean 13.4 at press time. Check exchange data.",https://www.snowsportsnews.com/news/amer-sports-soars-in-debut-exceeding-expectations-despite-below-range-pricing
+ALAB,62.03,exact,Forge: closing first-day price $62.03,https://forgeglobal.com/insights/blog/ipo-listing-astera-labs-successful-public-debut
+VG,24.0,unverified,Sources give only open $24.05 and a mid-session -4%; close 24.00 not confirmed,
+CRWV,40.0,exact,Seeking Alpha: closed at $40,https://seekingalpha.com/news/4426482-coreweave-falls-flat-after-raising-15b-in-widely-watched-offering

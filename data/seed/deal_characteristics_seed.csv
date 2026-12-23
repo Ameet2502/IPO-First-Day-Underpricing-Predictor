@@ -1,0 +1,29 @@
+ticker,offer_price,shares_offered,shares_outstanding_post,lead_underwriters,vc_backed,prior_year_revenue_growth_pct,is_foreign_private_issuer,filing_range_low,filing_range_high,primary_shares,secondary_shares
+ABNB,68.00,51323531,597448251,Goldman Sachs;Morgan Stanley;Allen & Company,True,31.6,False,56.00,60.00,50000000,1323531
+DASH,102.00,33000000,317656521,Goldman Sachs;J.P. Morgan,True,204.1,False,90.00,95.00,33000000,0
+SNOW,120.00,28000000,276694828,Goldman Sachs;Morgan Stanley,True,174,False,100.00,110.00,28000000,0
+AFRM,49.00,24600000,242746771,Goldman Sachs;Morgan Stanley;Allen & Company,True,92.7,False,41.00,44.00,24600000,0
+BMBL,43.00,50000000,115343626,Goldman Sachs;Citigroup,True,18.7,False,37.00,39.00,50000000,0
+PATH,56.00,23890777,519153731,Morgan Stanley;J.P. Morgan,True,80.7,False,52.00,54.00,9416384,14474393
+CPNG,35.00,130000000,1715140797,Goldman Sachs;J.P. Morgan;Allen & Company,True,90.8,True,27.00,30.00,100000000,30000000
+HOOD,38.00,55000000,842404025,Goldman Sachs;J.P. Morgan,True,245,False,38.00,42.00,52375000,2625000
+RIVN,78.00,153000000,868277142,Goldman Sachs;Morgan Stanley;J.P. Morgan,True,,False,72.00,74.00,153000000,0
+MBLY,21.00,41000000,795761905,Goldman Sachs;Morgan Stanley,False,43.4,False,18.00,20.00,41000000,0
+CRBG,21.00,80000000,645000000,Morgan Stanley;Goldman Sachs;J.P. Morgan,False,55.3,False,21.00,24.00,0,80000000
+TPG,29.50,33900000,306947796,J.P. Morgan;Goldman Sachs;Morgan Stanley,False,6.4,False,28.00,31.00,28310194,5589806
+ARM,51.00,95500000,1026054856,Barclays;Goldman Sachs;J.P. Morgan,False,-0.9,True,47.00,51.00,0,95500000
+CART,30.00,22000000,280215950,Goldman Sachs;J.P. Morgan,True,39.1,False,28.00,30.00,14100000,7900000
+KVYO,30.00,19200000,251855833,Morgan Stanley;Goldman Sachs,True,62.7,False,27.00,29.00,11507693,7692307
+BIRK,46.00,32258064,187825592,Goldman Sachs;J.P. Morgan;Morgan Stanley,False,11.9,True,44.00,49.00,10752688,21505376
+CAVA,22.00,14444444,111385928,J.P. Morgan;Jefferies;Morgan Stanley,True,12.8,False,19.00,20.00,14444444,0
+RDDT,34.00,22000000,158993090,Morgan Stanley;Goldman Sachs;J.P. Morgan,True,20.6,False,31.00,34.00,15276527,6723473
+UBER,45.00,180000000,1682521920,Morgan Stanley;Goldman Sachs;Bank of America Merrill Lynch,True,42.1,False,44.00,50.00,180000000,0
+CHWY,22.00,46500000,398600000,Morgan Stanley;Goldman Sachs;Citigroup,False,67.9,False,17.00,19.00,5600000,40900000
+PTON,29.00,40000000,279390520,Goldman Sachs;J.P. Morgan,True,110.3,False,26.00,29.00,40000000,0
+DUOL,102.00,5106113,35892148,Goldman Sachs;Allen & Company,True,129.0,False,95.00,100.00,3699814,1406299
+ONON,24.00,31100000,616620000,J.P. Morgan;Morgan Stanley;UBS,False,59.2,True,20.00,22.00,25442381,5657619
+KVUE,22.00,172812560,1914893000,Goldman Sachs;J.P. Morgan;Bank of America Merrill Lynch,False,-0.69,False,20.00,23.00,172812560,0
+AS,13.00,105000000,489499605,Goldman Sachs;J.P. Morgan;Morgan Stanley,False,22.8,True,16.00,18.00,105000000,0
+ALAB,36.00,19800000,152503006,Morgan Stanley;J.P. Morgan;Barclays,True,45.0,False,32.00,34.00,16788895,3011105
+VG,25.00,70000000,2419541880,Goldman Sachs;J.P. Morgan;Morgan Stanley,False,22.5,False,23.00,27.00,70000000,0
+CRWV,40.00,37500000,464099438,Morgan Stanley;J.P. Morgan;Goldman Sachs,True,736.7,False,47.00,55.00,36589987,910013

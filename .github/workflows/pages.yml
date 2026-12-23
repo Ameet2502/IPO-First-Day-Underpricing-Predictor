@@ -1,0 +1,47 @@
+# Refits the model on the data in the repo, tests it, then publishes the page.
+# If any test fails, nothing is published and the old page stays up.
+name: page
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"        # Mondays, so the health check on the page stays current
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements-lock.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements-lock.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m src.production export-web
+      - run: python -m pytest -q tests/test_web.py tests/test_memo.py tests/test_service.py tests/test_browser.py
+      - name: Lock the page down to its own files
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          p = pathlib.Path("web/index.html"); s = p.read_text()
+          api = re.search(r"memoApi:\s*'([^']*)'", pathlib.Path("web/config.js").read_text()).group(1)
+          host = "/".join(api.split("/")[:3]) if api else "'none'"
+          csp = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+                 f"font-src https://fonts.gstatic.com; img-src data:; connect-src {host}; base-uri 'none'; form-action 'none'")
+          p.write_text(s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">', 1))
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Is the live page up?
+        run: curl -fsS --retry 6 --retry-delay 10 --retry-all-errors "${{ steps.deploy.outputs.page_url }}" | grep -q "IPO pricing desk"

@@ -1,0 +1,29 @@
+ticker,company,sector,ipo_date,regime,notes
+ABNB,Airbnb Inc,Consumer Internet / Marketplace,2020-12-10,hot_2020_2021,Large pop; peak-hype 2020 tech IPO window
+DASH,DoorDash Inc,Consumer Internet / Marketplace,2020-12-09,hot_2020_2021,Filed same week as ABNB; useful matched pair
+SNOW,Snowflake Inc,Enterprise SaaS / Cloud,2020-09-16,hot_2020_2021,Largest software IPO pop of the cycle
+AFRM,Affirm Holdings Inc,Fintech,2021-01-13,hot_2020_2021,BNPL fintech; VC-backed
+BMBL,Bumble Inc,Consumer Internet / Marketplace,2021-02-11,hot_2020_2021,Female-founded; dual-class-adjacent structure
+PATH,UiPath Inc,Enterprise SaaS / Cloud,2021-04-21,hot_2020_2021,Enterprise automation software
+CPNG,Coupang Inc,Consumer Internet / Marketplace,2021-03-11,hot_2020_2021,Foreign private issuer (Korea); NYSE listing
+HOOD,Robinhood Markets Inc,Fintech,2021-07-29,hot_2020_2021,Rare first-day DECLINE despite hot market; useful outlier
+RIVN,Rivian Automotive Inc,Industrials / EV,2021-11-10,hot_2020_2021_late,Large pop near the very end of the hot window
+MBLY,Mobileye Global Inc,Semiconductors / Hardware,2022-10-26,cold_2022,Carve-out IPO from Intel during a very cold IPO market
+CRBG,Corebridge Financial Inc,Financial Services / Insurance,2022-09-14,cold_2022,Carve-out from AIG; modest first-day move
+TPG,TPG Inc,Financial Services / Alt Asset Mgmt,2022-01-13,cold_2022,PE firm IPO right at the top of the market turn
+ARM,Arm Holdings plc,Semiconductors / Hardware,2023-09-14,recovery_2023_2024,Largest tech IPO of 2023; foreign private issuer (UK)
+CART,Instacart (Maplebear Inc),Consumer Internet / Marketplace,2023-09-19,recovery_2023_2024,Priced conservatively; faded after day one
+KVYO,Klaviyo Inc,Enterprise SaaS / Cloud,2023-09-20,recovery_2023_2024,Small pop; VC-backed marketing SaaS
+BIRK,Birkenstock Holding plc,Consumer Retail,2023-10-11,recovery_2023_2024,First-day DECLINE; useful negative-underpricing case
+CAVA,CAVA Group Inc,Consumer Retail / Restaurant,2023-06-15,recovery_2023_2024,Large first-day pop; restaurant sector rarity
+RDDT,Reddit Inc,Consumer Internet / Marketplace,2024-03-21,recovery_2023_2024,Social media; user-directed share program in offering
+UBER,Uber Technologies Inc,Consumer Internet / Marketplace,2019-05-10,pre_covid_2019,Rare first-day DECLINE (-7.6%); all-primary base offering
+CHWY,Chewy Inc,E-Commerce / Consumer Retail,2019-06-14,pre_covid_2019,PE-backed (PetSmart/BC Partners) carve-out; majority-secondary offering
+PTON,Peloton Interactive Inc,Connected Fitness / Consumer Hardware,2019-09-26,pre_covid_2019,Priced at top of range; hardware+subscription model atypical for this sample
+DUOL,Duolingo Inc,Consumer Internet / EdTech,2021-07-28,hot_2020_2021,Small share count; founder dual-class control (97.8% voting power)
+ONON,On Holding AG,Consumer Retail / Apparel & Footwear,2021-09-15,hot_2020_2021,Swiss issuer (Form F-1); founder/team secondary sale only -- no institutional selling stockholders
+KVUE,Kenvue Inc,Consumer Products / Healthcare,2023-05-04,recovery_2023_2024,J&J consumer-health carve-out; corporate Separation transaction not PE/VC-backed
+AS,Amer Sports Inc,Consumer Retail / Sporting Goods,2024-02-01,recovery_2023_2024,Cayman-incorporated (FPI); ANTA Sports-led strategic/PE consortium; priced well below filing range
+ALAB,Astera Labs Inc,Semiconductors / Hardware,2024-03-20,recovery_2023_2024,AI/data-center connectivity chips; VC-backed (Sutter Hill Ventures); priced above filing range
+VG,Venture Global Inc,Energy / LNG Infrastructure,2025-01-24,reopening_2025,Founder-controlled (97.8% voting power); large LNG export deal
+CRWV,CoreWeave Inc,Cloud Infrastructure / AI Computing,2025-03-28,reopening_2025,Priced below cut-down filing range (deal size reduced 49M->37.5M shares); VC/strategic-backed

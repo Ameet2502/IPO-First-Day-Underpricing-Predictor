@@ -1,0 +1,22 @@
+ticker,vc_backed,confidence,evidence
+CHA,1,medium,"Baker McKenzie: ""China's leading venture capital company, XVC""; XVC largest investor per SEC filing"
+AII,0,filing,PE/insurer-sponsored per filing review; no VC named
+ETOR,1,high,"Finance Magnates: Spark Capital ""venture firm ... largest shareholder"" (~13%); iAngels VC platform"
+HNGE,1,high,"TechCrunch: ""venture capital firms that own approximately 8%""; Insight Partners, Atomico, Tiger Global, Coatue, Bessemer"
+MNTN,1,high,"Renaissance Capital: ""Backed by Greycroft, MNTN is the year's first US-based VC-backed technology IPO"""
+CRCL,1,high,"Revenue Memo: ""Early venture backers still hold large stakes""; Accel, General Catalyst, Breyer, IDG"
+OMDA,1,high,"CNBC/NBC: U.S. Venture Partners, Andreessen Horowitz, Fidelity FMR largest outside holders"
+ASIC,0,filing,Sponsor/PE-held per filing review; no VC named
+VOYG,1,high,"Crunchbase: raised ~$178M from investors such as Scout Ventures; Seraphim, Industrious, NewSpace"
+CHYM,1,high,"Sequoia Capital Global Equities led Series G; Menlo, Aspect, DST, General Atlantic, SoftBank"
+CAI,1,low,"Highland Capital + Coatue co-led 2020 $235M; growth/hedge-heavy syndicate, no page says ""venture-backed"". UNCERTAIN"
+SLDE,0,unclear,No page names pre-IPO owners; defaulted to 0 (no positive VC evidence). UNCERTAIN
+CARL,1,high,Series C co-led by B Capital and U.S. Venture Partners; both top shareholders
+NIQ,0,filing,Advent/KKR buyout sponsors per filing review
+MH,0,filing,Platinum Equity buyout sponsor per filing review
+ARX,0,filing,PE/insurance investors per filing review; no VC named
+FIG,1,high,"TechCrunch: ""Figma's biggest venture investors"" Index, Greylock, Kleiner, Sequoia"
+FLY,0,unclear,"Largest holder AE Industrial Partners (47%, PE/defense-focused); no VC firm named. UNCERTAIN"
+WYFI,0,high,Carve-out; Bit Digital holds 74.3%; no VC named
+HTFL,1,high,"Fierce Biotech: ""record of strong venture capital fundraising""; USVP, Bain Capital Life Sciences, Janus, Wellington"
+MIAX,0,unclear,"Only Warburg Pincus named, no page types the firm as growth/VC; defaulted to 0. UNCERTAIN"

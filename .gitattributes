@@ -1,0 +1,2 @@
+# Keep files byte for byte: the frozen model spec is checked by hash.
+* -text

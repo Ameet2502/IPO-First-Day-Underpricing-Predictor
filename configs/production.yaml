@@ -1,0 +1,69 @@
+# Production layer settings for the IPO first-day return model.
+#
+# Every threshold here was set BEFORE any live deal was scored. Changing one
+# is a governance event: record who changed it and why in the model card,
+# and re-run `python -m src.production report`.
+
+model:
+  owner: "Ameet Kumar Badhei"          # model developer / owner
+  validator: ""                         # independent validator: left blank on purpose
+  initial_status: "SHADOW"              # SHADOW | LIMITED | ACTIVE | REVIEW | BLOCKED
+  intended_use: >-
+    Estimate the first-day return of a US operating-company IPO at the pricing
+    call, as one input to the syndicate desk's pricing discussion. Decision
+    support only: never an automatic price.
+
+scope:                                  # deals outside these rules are refused
+  min_offer_price_usd: 5.0
+  min_gross_proceeds_usd: 100000000    # $100M, same as the frozen holdout rule
+  excluded_deal_types: ["SPAC", "CLOSED_END_FUND", "REIT", "UNIT_OFFER", "DIRECT_LISTING", "UPLISTING"]
+  allowed_exchanges: ["NASDAQ", "NYSE", "NYSE_AMERICAN"]
+
+input_bounds:                           # values outside these are typos, not deals
+  offer_price_usd: [5.0, 1000.0]
+  shares_offered: [100000, 5000000000]
+  max_shares_outstanding: 100000000000
+  vix_level: [5.0, 90.0]
+  max_abs_price_revision: 0.75          # |final price / range midpoint - 1|
+
+uncertainty:
+  conformal_alpha: 0.10                 # 90% intervals
+
+domain:
+  # A continuous feature beyond the training min/max by more than this share
+  # of the training range is OUT_OF_DOMAIN; beyond it by less is CAUTION.
+  range_tolerance: 0.25
+  # Nearest-training-deal distance (standardised features) compared with the
+  # training deals' own leave-one-out nearest-neighbour distances.
+  caution_nn_quantile: 0.90             # above this quantile -> CAUTION
+  ood_nn_multiple_of_max: 1.5           # above 1.5 x the largest -> OUT_OF_DOMAIN
+
+cross_check:
+  # A one-line rule (return on price revision alone) runs beside the GP. A gap
+  # wider than this, in return points, is flagged: see reports/production/STRESS_TEST.md
+  max_gap: 0.25
+
+pricing_curve:
+  n_points: 7                           # candidate prices when none are given
+  low_multiple_of_range_low: 0.90
+  high_multiple_of_range_high: 1.20
+
+logging:
+  # A prediction counts for official scoring only if it was logged before
+  # this UTC time on the first trading day (09:30 New York in summer time;
+  # conservative in winter).
+  market_open_utc: "13:30"
+  outcome_price_tolerance_usd: 0.01     # two close sources must agree within this
+
+monitoring:
+  min_deals_for_verdict: 15             # same as the frozen holdout rule
+  rolling_window: 20
+  min_r2_os: 0.0                        # below -> REVIEW
+  spearman_max_one_sided_p: 0.05        # rho <= 0 or p >= this -> REVIEW
+  min_interval_coverage: 0.80           # for 90% intervals; below -> REVIEW
+  psi_watch: 0.10
+  psi_review: 0.25
+  max_ood_share: 0.30
+  psi_bins: 4                           # few bins: the training set has only 28 deals
+  psi_max_p: 0.05                       # PSI must also beat a permutation test: at these
+                                        # sample sizes PSI is about 0.26 by chance alone
