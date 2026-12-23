@@ -145,3 +145,15 @@ def test_v3_answers_the_same_nine_questions():
     v1 = json.loads((ROOT / "reports" / "production" / "stress_test.json").read_text())["tests"]
     v3 = json.loads((ROOT / "reports" / "production" / "stress_test_v3.json").read_text())["tests"]
     assert [t["name"] for t in v1] == [t["name"] for t in v3]
+
+
+def test_gap_test_was_frozen_and_reproduces():
+    from src.production import gap_test as G
+    saved = json.loads((ROOT / "reports" / "production" / "gap_test_v3.json").read_text())
+    r = G.run()
+    assert r["verdict"] == saved["verdict"] == "PASS" and r["n"] == 67
+    assert r["r2"] == pytest.approx(saved["r2"], abs=1e-9)
+    d = pd.read_csv(G.GAP)
+    assert d["date"].min() > "2025-08-14" and d["date"].max() < "2026-06-03" and d["ticker"].is_unique
+    assert ((d["close"] / d["price"] - 1) - d["recap_return"]).abs().max() < 0.011      # the two sources agree
+    assert not set(d["ticker"]) & set(pd.read_csv(O.FRESH)["ticker"])

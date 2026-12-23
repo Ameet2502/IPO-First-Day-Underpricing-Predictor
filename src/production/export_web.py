@@ -14,7 +14,7 @@ from service.core import fingerprint
 from .allyears import HIST, history_check, market_level
 from .config import REPO_ROOT, get_paths
 from .health import health
-from .online import EXPERTS, FRESH, all_deals, backtest, current_state, nine_questions, stress
+from .online import EXPERTS, FRESH, GAP, all_deals, backtest, current_state, nine_questions, stress
 from .registry import conformal_half_width
 
 HOLDOUT_NAMES = {
@@ -24,7 +24,7 @@ HOLDOUT_NAMES = {
     "ARX": "Accelerant", "FIG": "Figma", "FLY": "Firefly Aerospace", "WYFI": "WhiteFiber", "MIAX": "Miami International"}
 OUT = REPO_ROOT / "web" / "model.js"
 ARTIFACT = REPO_ROOT / "artifacts" / "v3.json"
-VERSION = "3.0"
+VERSION = "3.1"
 
 
 def build() -> dict:
@@ -33,6 +33,7 @@ def build() -> dict:
     err = (f["actual"] - f["equal"]).to_numpy()
     names = dict(pd.read_csv(REPO_ROOT / "data" / "raw" / "ipo_list.csv")[["ticker", "company"]].values)
     names.update(dict(pd.read_csv(REPO_ROOT / "data" / "fresh" / "ipos_2026_jun_nov.csv")[["ticker", "company"]].values))
+    names.update(dict(pd.read_csv(GAP)[["ticker", "company"]].values))
     names.update(HOLDOUT_NAMES)
     then = f.set_index("ticker")["equal"].to_dict()
     y = pd.read_csv(HIST / "ipo_year_averages.csv")
@@ -50,6 +51,8 @@ def build() -> dict:
         "v1": {"passed": v1["n_passed"], "of": v1["n_tests"]},
         "nine": [{"name": a["name"], "question": a["question"], "v1": a["passed"], "v1_result": a["result"], "v3": b["passed"], "v3_result": b["result"]}
                  for a, b in zip(v1["tests"], nine_questions())],
+        "gap": {k: v for k, v in json.loads((get_paths().reports_dir / "gap_test_v3.json").read_text()).items() if k in (
+            "n", "verdict", "r2", "r2_ci95", "spearman", "mae", "mae_benchmark", "coverage")},
         "levels": {str(k): round(market_level(k), 5) for k in range(1981, yr + 2)},
         "years": y[["year", "n", "mean_return_pct"]].values.tolist(),
         "deals": [{"t": r.ticker, "n": re.sub(r"[, ]+(Inc|Corp|AG|Ltd|plc|Holdings|Group)\.?$", "", re.sub(r"[, ]+(Inc|Corp|AG|Ltd|plc|N\.V)\.?$", "", str(names.get(r.ticker, r.ticker)))), "d": r.date, "rev": round(r.rev, 4), "pos": r.pos,
@@ -71,12 +74,12 @@ def export() -> str:
     OUT.parent.mkdir(exist_ok=True)
     page = tidy(build())
     data = hashlib.sha256(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in (
-        FRESH, HIST / "ipo_year_averages.csv", REPO_ROOT / "configs" / "frozen_spec_v2_allyears.json"))).hexdigest()
+        FRESH, GAP, HIST / "ipo_year_averages.csv", REPO_ROOT / "configs" / "frozen_spec_v2_allyears.json"))).hexdigest()
     a = {k: page[k] for k in ("version", "state", "half", "errors", "market", "last_deal", "health")}
     a["health"] = {k: v for k, v in a["health"].items() if k != "age_days"}      # keeps the fingerprint still from day to day
     a |= {"status": "SHADOW", "deals": len(page["deals"]), "data_sha256": data, "score": {k: v["equal"] for k, v in page["score"].items()},
           "limits": "US operating-company IPOs raising $100M or more, priced $5 to $1,000. Does not see the order book, the VIX or news. "
-                    "Chosen after seeing the 2026 deals; its clean test is the 2027 deals."}
+                    "Passed a frozen test on 67 IPOs it had never seen (August 2025 to May 2026), by a small margin."}
     ARTIFACT.parent.mkdir(exist_ok=True)
     ARTIFACT.write_text(json.dumps({**a, "sha256": fingerprint(a)}, indent=1) + "\n")
     page["sha256"] = fingerprint(a)

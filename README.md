@@ -4,17 +4,18 @@ Forecasts the first-day return of a US IPO at the pricing call, shows what each
 candidate price would cost the issuer, compares an IPO with a direct listing and
 a SPAC, and screens eleven exchanges in nine markets for where to list. The page in `web/` runs entirely in the browser.
 
-## Where things stand (v25, December 2026)
+## Where things stand (v26, December 2026)
 
 | Version | What it is | Evidence |
 | --- | --- | --- |
 | v1, Gaussian Process on 28 deals | the original model, frozen | Passed its frozen 20-deal holdout (R2 +0.29), then **failed 6 of 9 stress tests**: ignores the VIX, size and overhang; removing one training deal can take the holdout R2 below zero; does not beat a one-line rule on price revision |
 | v2, all-years | 8,614 IPOs of history plus one straight line, frozen before the 2026 deals were collected | **Passed** on 41 IPOs from June to November 2026: R2 +0.13 (95% CI -0.47 to +0.51), Spearman +0.64 |
-| v3, four forecasts averaged | market average, history, line and curve, refitted after every deal. **Used by the page** | Walk-forward on 77 deals: R2 +0.31 (95% CI +0.18 to +0.49), average miss 20 points vs 26; on the 2026 deals alone +0.24 (CI -0.32 to +0.57). Chosen after seeing those deals, so its clean test is still ahead. Passes 5 of the same 9 stress tests (`reports/production/stress_test_v3.json`) |
+| v3, four forecasts averaged | market average, history, line and curve, refitted after every deal. **Used by the page** | **Passed** a frozen test on 67 unseen IPOs, August 2025 to May 2026: R2 +0.16 (95% interval -0.11 to +0.34), rank correlation 0.50, average miss 19.8 points vs 20.4. The edge is small. Walk-forward on all 144 deals: R2 +0.25 (95% interval +0.14 to +0.35), rank correlation 0.59, average miss 20.2 points vs 23.5. Passes 6 of the same 9 stress tests |
 
-R2 is measured against guessing that year's market average. Learning the
-weights (`src/production/online.py`) did no better than equal weights (+0.32 vs
-+0.31 overall, +0.12 vs +0.24 on 2026), so equal weights are used.
+R2 is measured against guessing that year's market average. Learned weights
+(`src/production/online.py`) score +0.28 against +0.25 for equal weights over all deals and
++0.26 against +0.27 on June to November 2026. That gap is well inside the noise, so
+the simpler equal weights are used.
 
 Not investment, legal or listing advice.
 
@@ -39,6 +40,7 @@ changes a number.
 | `reports/production/MODEL_CARD_V3.md` | what the live model is, its evidence, limits and controls |
 | `reports/production/STRESS_TEST.md` | what broke in v1 |
 | `reports/production/fresh_test_v2.json`, `data/fresh/SOURCES.md` | the 2026 test and its sources |
+| `configs/frozen_test_v3_gap.json`, `reports/production/gap_test_v3.json` | the 67-deal test: what was locked first, and every forecast |
 | `data/history/SOURCES.md` | the 1980-2026 history and the checks on it |
 | `PRODUCTION_GUIDE.md` | registry, logs and monitor around v1 |
 

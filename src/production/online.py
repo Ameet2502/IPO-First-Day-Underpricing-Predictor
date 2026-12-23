@@ -1,4 +1,4 @@
-"""Version 3 (candidate): a forecast that re-weights itself after every deal.
+"""Version 3: a forecast that re-weights itself after every deal.
 
 Why not reinforcement learning: RL needs actions that change what happens
 next and very many tries. A forecast does not move the first-day close, and
@@ -15,7 +15,7 @@ Forecasters, each refitted using only deals that traded EARLIER:
 The live forecast is their plain average. Learned weights run beside it in
 shadow: exponentially weighted averaging with a fixed-share step (Herbster and
 Warmuth, 1998), so a forecaster that fell behind can recover. They have not
-beaten the plain average, so they are not used. Neither setting was tuned.
+clearly beaten the plain average, so they are not used. Neither setting was tuned.
 """
 from __future__ import annotations
 
@@ -31,15 +31,16 @@ EXPERTS = ("market", "history", "line", "curve")
 RATE = 2.0          # weight on squared error (returns as fractions, error capped at 1.0)
 SHARE = 0.02        # share of weight spread back evenly after each deal
 BURN_IN = 12        # deals needed before the first scored forecast
-FRESH = REPO_ROOT / "data" / "fresh" / "ipos_2026_jun_nov.csv"
+FRESH = REPO_ROOT / "data" / "fresh" / "ipos_2026_jun_nov.csv"      # new deals are added here
+GAP = REPO_ROOT / "data" / "fresh" / "ipos_2025_aug_2026_jun.csv"      # v3 was tested on these first (gap_test.py)
 
 
 def all_deals() -> pd.DataFrame:
     a = our_deals()[["ticker", "date", "ret", "rev", "pos", "market", "set"]]
-    f = pd.read_csv(FRESH).dropna(subset=["price", "close"])
     yrs = pd.read_csv(HIST / "ipo_year_averages.csv")
+    f = pd.concat([pd.read_csv(p).dropna(subset=["price", "close"]).assign(set=n) for p, n in ((GAP, "gap"), (FRESH, "fresh"))], ignore_index=True)
     b = pd.DataFrame({"ticker": f["ticker"], "date": f["date"], "ret": f["close"] / f["price"] - 1, "rev": f["vs_midpoint"],
-                      "pos": f["position"], "market": [market_level(int(d[:4]), yrs) for d in f["date"]], "set": "fresh"})
+                      "pos": f["position"], "market": [market_level(int(d[:4]), yrs) for d in f["date"]], "set": f["set"]})
     return pd.concat([a, b], ignore_index=True).sort_values(["date", "ticker"]).reset_index(drop=True)
 
 
