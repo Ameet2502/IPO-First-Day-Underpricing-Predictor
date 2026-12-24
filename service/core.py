@@ -56,12 +56,13 @@ def price_deal(a: dict, price: float, lo: float, hi: float, shares: float, marke
     parts = {"market": market, "history": market * st["multipliers"][where],
              "line": ln["intercept"] + ln["slope"] * min(max(rev, ln["lo"]), ln["hi"]), "curve": s * c["std"] + c["mean"]}
     f = sum(parts.values()) / 4
-    close, half = price * (1 + f), a["half"]
+    close, wide = price * (1 + f), max(f, 0) + a["range"]["floor"]      # the range grows with the forecast
+    half = a["range"]["k"] * wide
 
     def at(p):
         return {"price": p, "expected_return": close / p - 1, "low": max(price * (1 + f - half), 0) / p - 1, "high": price * (1 + f + half) / p - 1,
                 "raise_usd": p * shares, "left_on_table_usd": (close - p) * shares,
-                "chance_below_offer": sum(close + price * e < p for e in a["errors"]) / len(a["errors"])}
+                "chance_below_offer": sum(close + price * wide * e < p for e in a["errors"]) / len(a["errors"])}
     warn = []
     if not ln["lo"] <= rev <= ln["hi"]:
         warn.append("No past deal here priced this far from its range. Treat the forecast as a guess.")

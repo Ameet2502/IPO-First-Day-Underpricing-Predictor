@@ -3,6 +3,8 @@ globalThis.IPO = (() => {
   const M = globalThis.IPO_MODEL, S = M.state;
   const pos = (p, lo, hi) => p > hi + 1e-9 ? 'above' : p < lo - 1e-9 ? 'below' : 'within';
 
+  const spread = f => Math.max(f, 0) + M.range.floor;
+
   function forecast(rev, where, market) {
     const c = S.curve, l = S.line;
     let s = 0;
@@ -29,11 +31,12 @@ globalThis.IPO = (() => {
 
   function price(d) {
     const rev = d.price / ((d.lo + d.hi) / 2) - 1, where = pos(d.price, d.lo, d.hi), f = forecast(rev, where, d.market);
-    const close = d.price * (1 + f.forecast), lo = Math.max(d.price * (1 + f.forecast - M.half), 0), hi = d.price * (1 + f.forecast + M.half);
+    const wide = spread(f.forecast), half = M.range.k * wide;      // the range grows with the forecast
+    const close = d.price * (1 + f.forecast), lo = Math.max(d.price * (1 + f.forecast - half), 0), hi = d.price * (1 + f.forecast + half);
     const at = p => ({ price: p, ret: close / p - 1, lo: lo / p - 1, hi: hi / p - 1, raise: p * d.shares, left: (close - p) * d.shares,
-      breaks: M.errors.filter(e => close + d.price * e < p).length / M.errors.length });
+      breaks: M.errors.filter(e => close + d.price * wide * e < p).length / M.errors.length });
     const near = [...M.deals].sort((a, b) => Math.abs(a.rev - rev) - Math.abs(b.rev - rev)).slice(0, 6);
-    return { ...f, rev, where, close, lo, hi, at, near, outside: rev < S.line.lo || rev > S.line.hi };
+    return { ...f, rev, where, close, lo, hi, half, wide, at, near, outside: rev < S.line.lo || rev > S.line.hi };
   }
 
   // c: { home, cap, raise, revenue, profit3, profit1 (US$ millions), profitable (each of 3 years), dual, biotech, innovative }
@@ -125,5 +128,5 @@ globalThis.IPO = (() => {
   function pull(rev) {
     const c = S.curve; return c.x.map((x, i) => { const r = Math.sqrt(5) * Math.abs(x - rev) / c.ls; return { deal: M.deals[i], like: (1 + r + r * r / 3) * Math.exp(-r) }; }).sort((a, b) => b.like - a.like);
   }
-  return { model: M, pitch, routes, inYear, pull, forecast, check, price, venues, pos };
+  return { model: M, spread, pitch, routes, inYear, pull, forecast, check, price, venues, pos };
 })();

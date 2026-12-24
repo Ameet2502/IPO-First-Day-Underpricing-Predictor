@@ -12,6 +12,8 @@
     python -m src.production forecast --price 22 --lo 18 --hi 20 [--market 0.20]
     python -m src.production add-deal --ticker X --company NAME --date YYYY-MM-DD --price P --lo L --hi H --close C
     python -m src.production export-web
+    python -m src.production pilot --deals examples/bank_pilot_template.csv      (a bank's own deals and order book)
+    python -m src.production forward-test
     python -m src.production verify-logs
     python -m src.production report
 
@@ -64,6 +66,8 @@ def main(argv=None) -> int:
     sub.add_parser("report")
     sub.add_parser("stress")
     sub.add_parser("export-web")
+    sub.add_parser("forward-test")
+    sub.add_parser("pilot").add_argument("--deals", required=True)
     fc = sub.add_parser("forecast")
     ad = sub.add_parser("add-deal")
     for a in ("--price", "--lo", "--hi"):
@@ -132,6 +136,12 @@ def main(argv=None) -> int:
             h = health(backtest()["forecasts"], str(all_deals()["date"].max()))
             print(json.dumps(h, indent=2))
             return {"ok": 0, "watch": 0, "stand_down": 4}[h["status"]]
+        elif args.cmd == "pilot":
+            from .bank_pilot import run
+            print(json.dumps(run(args.deals), indent=2))
+        elif args.cmd == "forward-test":
+            from .forward_test import run
+            print(json.dumps(run(), indent=2))
         elif args.cmd == "export-web":
             from .export_web import export
             print(export())

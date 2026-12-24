@@ -13,9 +13,9 @@ from service.core import fingerprint
 
 from .allyears import HIST, history_check, market_level
 from .config import REPO_ROOT, get_paths
+from .forward_test import run as forward_test
 from .health import health
-from .online import EXPERTS, FRESH, GAP, all_deals, backtest, current_state, nine_questions, stress
-from .registry import conformal_half_width
+from .online import EXPERTS, FRESH, GAP, RANGE_FLOOR, all_deals, backtest, current_state, nine_questions, range_check, range_multiplier, spread, stress
 
 HOLDOUT_NAMES = {
     "CHA": "Chagee", "AII": "American Integrity Insurance", "ETOR": "eToro", "HNGE": "Hinge Health", "MNTN": "MNTN",
@@ -24,13 +24,14 @@ HOLDOUT_NAMES = {
     "ARX": "Accelerant", "FIG": "Figma", "FLY": "Firefly Aerospace", "WYFI": "WhiteFiber", "MIAX": "Miami International"}
 OUT = REPO_ROOT / "web" / "model.js"
 ARTIFACT = REPO_ROOT / "artifacts" / "v3.json"
-VERSION = "3.1"
+VERSION = "3.2"
 
 
 def build() -> dict:
     d, bt = all_deals(), backtest()
     f = pd.DataFrame(bt["forecasts"])
-    err = (f["actual"] - f["equal"]).to_numpy()
+    z = ((f["actual"] - f["equal"]) / spread(f["equal"])).to_numpy()
+    held = {k: {a: b for a, b in v.items() if a != "held_by_deal"} if isinstance(v, dict) else v for k, v in range_check(bt["forecasts"]).items()}
     names = dict(pd.read_csv(REPO_ROOT / "data" / "raw" / "ipo_list.csv")[["ticker", "company"]].values)
     names.update(dict(pd.read_csv(REPO_ROOT / "data" / "fresh" / "ipos_2026_jun_nov.csv")[["ticker", "company"]].values))
     names.update(dict(pd.read_csv(GAP)[["ticker", "company"]].values))
@@ -38,12 +39,11 @@ def build() -> dict:
     then = f.set_index("ticker")["equal"].to_dict()
     y = pd.read_csv(HIST / "ipo_year_averages.csv")
     yr = int(d["date"].max()[:4])
-    hits = [abs(err[i]) <= conformal_half_width(np.abs(err[:i]), 0.10) for i in range(20, len(err))]
     v1 = json.loads((get_paths().reports_dir / "stress_test.json").read_text())
     return {
         "version": VERSION, "last_deal": str(d["date"].max()), "health": health(bt["forecasts"], str(d["date"].max())),
-        "state": current_state(d), "half": conformal_half_width(np.abs(err), 0.10), "errors": np.round(err, 5).tolist(),
-        "coverage": {"hit": int(sum(hits)), "of": len(hits)},
+        "state": current_state(d), "range": {"k": range_multiplier(f["actual"], f["equal"]), "floor": RANGE_FLOOR}, "errors": np.round(z, 5).tolist(),
+        "range_check": held, "forward": forward_test(),
         "market": {"next_year": yr + 1, "level": market_level(yr + 1), "last_year_mean": float(y.set_index("year").at[yr, "mean_return_pct"]) / 100},
         "score": {k: {e: {q: v[e][q] for q in ("n", "r2", "r2_ci95", "spearman", "mae", "mae_benchmark")} for e in ("equal", "learned")}
                   for k, v in bt["score"].items()},
@@ -75,7 +75,7 @@ def export() -> str:
     page = tidy(build())
     data = hashlib.sha256(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in (
         FRESH, GAP, HIST / "ipo_year_averages.csv", REPO_ROOT / "configs" / "frozen_spec_v2_allyears.json"))).hexdigest()
-    a = {k: page[k] for k in ("version", "state", "half", "errors", "market", "last_deal", "health")}
+    a = {k: page[k] for k in ("version", "state", "range", "errors", "market", "last_deal", "health")}
     a["health"] = {k: v for k, v in a["health"].items() if k != "age_days"}      # keeps the fingerprint still from day to day
     a |= {"status": "SHADOW", "deals": len(page["deals"]), "data_sha256": data, "score": {k: v["equal"] for k, v in page["score"].items()},
           "limits": "US operating-company IPOs raising $100M or more, priced $5 to $1,000. Does not see the order book, the VIX or news. "
@@ -83,6 +83,7 @@ def export() -> str:
     ARTIFACT.parent.mkdir(exist_ok=True)
     ARTIFACT.write_text(json.dumps({**a, "sha256": fingerprint(a)}, indent=1) + "\n")
     page["sha256"] = fingerprint(a)
+    (get_paths().reports_dir / "range_check_v3.json").write_text(json.dumps(page["range_check"], indent=1) + "\n")
     (get_paths().reports_dir / "stress_test_v3.json").write_text(json.dumps(
         {"note": "v3 on the nine v1 questions, same pass rules, on deals already seen", "n_passed": sum(t["v3"] for t in page["nine"]),
          "tests": [{"name": t["name"], "question": t["question"], "passed": t["v3"], "result": t["v3_result"]} for t in page["nine"]]}, indent=1) + "\n")

@@ -1,5 +1,19 @@
 # Changes
 
+## v27, 24 December 2026 (model 3.2)
+
+- **Fixed a real fault in the range.** Every deal had the same range, plus or
+  minus 40 points. It claimed to hold nine times in ten, but on deals forecast
+  to jump more than 30% it held 22 of 29 times. The range now grows with the
+  forecast: 26 of 29 there, 109 of 123 overall, and 42% narrower on deals
+  forecast under 12%. The single-figure forecast has not changed.
+- Known cost: the chance of closing below the offer scores slightly worse
+  (Brier 0.155 vs 0.149), inside the noise.
+- Tried and rejected: using the last 10, 20 or 40 IPOs as the market level. All
+  six versions missed by more.
+- Added `pilot`: a bank can test its own order-book data on its own computer.
+- Locked the next test: the first 40 qualifying IPOs from 28 December 2026.
+
 ## v26, 24 December 2026
 
 - Version 3 passed a frozen test on 67 IPOs it had never seen (August 2025 to

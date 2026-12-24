@@ -26,11 +26,14 @@ import pandas as pd
 
 from .allyears import HIST, load_spec, market_level, metrics, our_deals
 from .config import REPO_ROOT
+from .registry import conformal_half_width
 
 EXPERTS = ("market", "history", "line", "curve")
 RATE = 2.0          # weight on squared error (returns as fractions, error capped at 1.0)
 SHARE = 0.02        # share of weight spread back evenly after each deal
 BURN_IN = 12        # deals needed before the first scored forecast
+RANGE_FLOOR = 0.20  # misses grow with the forecast; about the long-run average first-day return, not tuned
+RANGE_BURN_IN = 20  # scored forecasts needed before the first range
 FRESH = REPO_ROOT / "data" / "fresh" / "ipos_2026_jun_nov.csv"      # new deals are added here
 GAP = REPO_ROOT / "data" / "fresh" / "ipos_2025_aug_2026_jun.csv"      # v3 was tested on these first (gap_test.py)
 
@@ -66,6 +69,41 @@ def update(w: np.ndarray, f: np.ndarray, actual: float) -> np.ndarray:
     w = w * np.exp(-RATE * loss)
     w = w / w.sum()
     return (1 - SHARE) * w + SHARE / len(w)
+
+
+def spread(f):
+    """How wide to draw the range, up to one shared multiplier. A deal forecast to
+    jump 60% has far bigger misses than one forecast to stay flat."""
+    return np.maximum(f, 0) + RANGE_FLOOR
+
+
+def range_multiplier(actual, forecasts, alpha: float = 0.10) -> float:
+    f = np.asarray(forecasts, float)
+    return conformal_half_width(np.abs(np.asarray(actual, float) - f) / spread(f), alpha)
+
+
+def range_check(forecasts: list[dict]) -> dict:
+    """Would each day's 90% range have held, using only misses from earlier days?
+    `old` is the v3.1 range, one fixed width for every deal."""
+    b = pd.DataFrame(forecasts)
+    y, f, day = b["actual"].to_numpy(), b["equal"].to_numpy(), b["date"].to_numpy()
+    rows = []
+    for i in range(len(b)):
+        k = day < day[i]
+        if k.sum() < RANGE_BURN_IN:
+            continue
+        for name, h in (("new", range_multiplier(y[k], f[k]) * spread(f[i])), ("old", conformal_half_width(np.abs(y[k] - f[k]), 0.10))):
+            lo, hi = max(f[i] - h, -1.0), f[i] + h
+            rows.append({"i": i, "which": name, "group": "under 12%" if f[i] < 0.12 else "12% to 30%" if f[i] < 0.30 else "over 30%",
+                         "held": bool(lo <= y[i] <= hi), "width": hi - lo,
+                         "score": hi - lo + 20 * max(lo - y[i], 0) + 20 * max(y[i] - hi, 0)})      # interval score at 90%; lower is better
+    r = pd.DataFrame(rows)
+    brief = lambda q: {"n": int(len(q)), "held": int(q["held"].sum()), "width": float(q["width"].mean()), "score": float(q["score"].mean())}  # noqa: E731
+    a, c = (r[r["which"] == n].set_index("i")["score"] for n in ("new", "old"))
+    gap, rng = (a - c).to_numpy(), np.random.default_rng(20261224)
+    boot = [gap[rng.integers(0, len(gap), len(gap))].mean() for _ in range(4000)]
+    return {n: {**brief(q), "held_by_deal": q["held"].tolist(), "groups": {g: brief(q[q["group"] == g]) for g in ("under 12%", "12% to 30%", "over 30%")}}
+            for n, q in r.groupby("which")} | {"score_change_ci95": [float(v) for v in np.percentile(boot, [2.5, 97.5])]}
 
 
 def backtest() -> dict:
@@ -189,8 +227,8 @@ def nine_questions(refits: int = 200, seed: int = 0) -> list[dict]:
     keep = (b["ticker"] != "FIG").to_numpy()
     prob, base = [], []
     for i in range(20, len(y)):
-        e = y[:i] - eq[:i]
-        prob.append(np.mean(eq[i] + e < 0))
+        z = (y[:i] - eq[:i]) / spread(eq[:i])
+        prob.append(np.mean(eq[i] + z * spread(eq[i]) < 0))
         base.append(np.mean(y[:i] < 0))
     broke = (y[20:] < 0).astype(float)
     bs, bb = float(np.mean((np.array(prob) - broke) ** 2)), float(np.mean((np.array(base) - broke) ** 2))

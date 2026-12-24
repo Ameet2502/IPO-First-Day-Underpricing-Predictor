@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fresh web/model.js artifacts reports/production/stress_test_v3.json
+          git add data/fresh web/model.js artifacts reports/production/stress_test_v3.json reports/production/range_check_v3.json
           git commit -m "Add a finished deal and refit"
           git push
           gh workflow run page

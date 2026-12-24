@@ -1,0 +1,3 @@
+ticker,date,price,lo,hi,close,times_covered,long_only_share
+MADEUP1,2025-03-04,20.00,18.00,20.00,23.10,6.5,0.55
+MADEUP2,2025-03-18,14.00,15.00,17.00,13.20,1.4,0.30

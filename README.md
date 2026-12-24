@@ -4,7 +4,7 @@ Forecasts the first-day return of a US IPO at the pricing call, shows what each
 candidate price would cost the issuer, compares an IPO with a direct listing and
 a SPAC, and screens eleven exchanges in nine markets for where to list. The page in `web/` runs entirely in the browser.
 
-## Where things stand (v26, December 2026)
+## Where things stand (v27, December 2026)
 
 | Version | What it is | Evidence |
 | --- | --- | --- |
@@ -16,6 +16,19 @@ R2 is measured against guessing that year's market average. Learned weights
 (`src/production/online.py`) score +0.28 against +0.25 for equal weights over all deals and
 +0.26 against +0.27 on June to November 2026. That gap is well inside the noise, so
 the simpler equal weights are used.
+
+The 90% range grows with the forecast (since model 3.2). Judged on 123 past deals,
+each using only earlier ones, it held 109 times, and 26 of 29 on deals forecast
+to jump more than 30%, where the old fixed range held 22.
+
+**Next test, already locked:** the first 40 qualifying IPOs from 28 December 2026
+(`configs/frozen_test_v32_forward.json`, `python -m src.production forward-test`).
+
+**For a bank with order-book data:** `python -m src.production pilot --deals my_deals.csv`
+tests whether its own book improves the forecast. It runs on the bank's computer,
+sends nothing anywhere, and says "not proven" unless the gain beats chance. On
+made-up data it found no gain in all 200 files with a useless book, and found the gain in
+65% of files where the book was strongly informative (120 deals each). It has never been run on real order-book data.
 
 Not investment, legal or listing advice.
 

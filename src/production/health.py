@@ -13,7 +13,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from .registry import conformal_half_width
+from .online import range_check
 
 WINDOW = 20             # deals
 STALE_DAYS = 60         # since the last deal the model learned from
@@ -24,9 +24,9 @@ BIAS_T = 2.5            # mean error divided by its standard error
 def health(forecasts: list[dict], last_deal: str, today: str | None = None) -> dict:
     f = pd.DataFrame(forecasts)
     err = (f["actual"] - f["equal"]).to_numpy()
-    e, n = err[-WINDOW:], len(err)
+    e = err[-WINDOW:]
     miss, bench = float(np.mean(np.abs(e))), float(np.mean(np.abs((f["actual"] - f["market_level"]).to_numpy()[-WINDOW:])))
-    hits = [abs(err[i]) <= conformal_half_width(np.abs(err[:i]), 0.10) for i in range(max(n - WINDOW, 20), n)]
+    hits = range_check(forecasts)["new"]["held_by_deal"][-WINDOW:]
     cover, t = float(np.mean(hits)), float(e.mean() / (e.std(ddof=1) / np.sqrt(len(e))))
     age = (date.fromisoformat(today or date.today().isoformat()) - date.fromisoformat(last_deal)).days
     bad, warn = [], []

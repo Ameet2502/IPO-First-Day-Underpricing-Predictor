@@ -99,7 +99,7 @@ def test_refuses_to_start_unsafely(monkeypatch):
 
 def test_edited_model_file_is_refused(tmp_path):
     a = json.loads(core.ARTIFACT.read_text())
-    a["half"] = 0.01
+    a["range"]["k"] = 0.01
     (tmp_path / "x.json").write_text(json.dumps(a))
     with pytest.raises(RuntimeError, match="fingerprint"):
         core.load(tmp_path / "x.json")
@@ -108,7 +108,7 @@ def test_edited_model_file_is_refused(tmp_path):
 def test_health_stands_down_when_it_should():
     rng = np.random.default_rng(1)
     y = rng.normal(0.2, 0.2, 60)
-    good = [{"actual": v, "equal": v + e, "market_level": 0.2} for v, e in zip(y, rng.normal(0, 0.05, 60))]
+    good = [{"date": f"d{i:02d}", "actual": v, "equal": v + e, "market_level": 0.2} for i, (v, e) in enumerate(zip(y, rng.normal(0, 0.05, 60)))]
     assert H.health(good, "2026-12-01", "2026-12-20")["status"] == "ok"
     assert H.health(good, "2026-06-01", "2026-12-20")["status"] == "watch"
     broken = good[:40] + [{**g, "equal": g["actual"] + 1.0} for g in good[40:]]

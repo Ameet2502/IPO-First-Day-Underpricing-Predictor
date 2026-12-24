@@ -157,3 +157,68 @@ def test_gap_test_was_frozen_and_reproduces():
     assert d["date"].min() > "2025-08-14" and d["date"].max() < "2026-06-03" and d["ticker"].is_unique
     assert ((d["close"] / d["price"] - 1) - d["recap_return"]).abs().max() < 0.011      # the two sources agree
     assert not set(d["ticker"]) & set(pd.read_csv(O.FRESH)["ticker"])
+
+
+def test_range_grows_with_the_forecast_and_holds_on_hot_deals():
+    r = O.range_check(O.backtest()["forecasts"])
+    for g in r["new"]["groups"].values():
+        assert g["held"] / g["n"] >= 0.80
+    assert r["old"]["groups"]["over 30%"]["held"] < r["new"]["groups"]["over 30%"]["held"]
+    cold, hot = run_js({"deals": [{"price": p, "lo": 18, "hi": 20, "shares": 4e7, "market": 0.2} for p in (17, 22)]})
+    assert hot["half"] > 1.5 * cold["half"]
+
+
+def test_forward_test_is_locked_and_hides_early_results(tmp_path, monkeypatch):
+    from src.production import forward_test as F
+    s = F.load_frozen()
+    assert s["written_at_utc"][:10] < s["first_day"] and s["state"]["last_deal"] < s["first_day"]
+    row = "T{0},x,2027-01-{1:02d},20,{2},{3},{4},x\n"
+    head = "ticker,company,date,price,vs_midpoint,position,close,position_source_words\n"
+    body = [row.format(i, 1 + i % 28, *((0.2, "above", 27 + i % 5) if i % 2 else (-0.2, "below", 19 + i % 3))) for i in range(41)]
+    p = tmp_path / "d.csv"
+    p.write_text(head + "".join(body[:39]))
+    assert F.run(p) == {"verdict": "WAITING", "n": 39, "needed": 40, "first_day": s["first_day"]}
+    p.write_text(head + "".join(body))
+    r = F.run(p)
+    assert r["n"] == 40 and r["verdict"] in ("PASS", "FAIL")
+    s["deals_needed"] = 5
+    (tmp_path / "s.json").write_text(json.dumps(s))
+    monkeypatch.setattr(F, "FROZEN", tmp_path / "s.json")
+    with pytest.raises(RuntimeError, match="edited"):
+        F.load_frozen()
+
+
+def _bank_file(path, seed, strength, n=120):
+    from src.production import bank_pilot as B
+    g = np.random.default_rng(seed)
+    rev, signal = g.normal(0.03, 0.12, n).clip(-0.3, 0.4), g.normal(0, 1, n)
+    d = pd.DataFrame({"ticker": [f"S{i}" for i in range(n)], "date": pd.date_range("2027-01-04", periods=n, freq="2D").strftime("%Y-%m-%d"),
+                      "lo": 18.0, "hi": 20.0, "price": 19 * (1 + rev), "close": 1.0, "demand": signal})
+    p = B.public_forecasts(d)
+    d["close"] = d["price"] * (1 + (p + O.spread(p) * (strength * signal + g.normal(0, 0.4, n))).clip(-0.9))
+    d.to_csv(path, index=False)
+
+
+def test_bank_pilot_finds_a_real_signal_and_ignores_noise(tmp_path):
+    from src.production import bank_pilot as B
+    p = tmp_path / "b.csv"
+    _bank_file(p, 1, 0.5)
+    assert B.run(p)["verdict"] == "THE BOOK HELPS"
+    _bank_file(p, 1, 0.0)
+    assert B.run(p)["verdict"] == "NOT PROVEN"
+    assert B.run(ROOT / "examples" / "bank_pilot_template.csv")["verdict"] == "TOO FEW DEALS"
+
+
+def test_bank_pilot_cannot_see_the_future_and_refuses_bad_files(tmp_path):
+    from src.production import bank_pilot as B
+    p = tmp_path / "b.csv"
+    _bank_file(p, 2, 0.5, n=75)
+    d = pd.read_csv(p)
+    a = B.walk(d, ["demand"])[2]
+    d.loc[60:, "close"] = 900.0
+    b = B.walk(d, ["demand"])[2]
+    assert np.array_equal(a[:61], b[:61], equal_nan=True) and not np.allclose(a[61:], b[61:])
+    for bad in (d.drop(columns="demand"), d.drop(columns="hi"), d.assign(demand="n/a"), d.assign(ticker="A")):
+        bad.to_csv(p, index=False)
+        with pytest.raises(ValueError):
+            B.read(p)

@@ -54,7 +54,7 @@
    "name": "Below-offer closes",
    "question": "Does its break risk beat quoting the average break rate?",
    "passed": true,
-   "result": "Brier 0.149 vs 0.187; AUC 0.77 on 30 breaks"
+   "result": "Brier 0.155 vs 0.187; AUC 0.76 on 30 breaks"
   }
  ]
 }
