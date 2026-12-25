@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 sync = pytest.importorskip("playwright.sync_api")
-PAGE = (Path(__file__).resolve().parents[1] / "web" / "index.html").as_uri()
+PAGE = (Path(__file__).resolve().parents[1] / "web" / "us.html").as_uri()
 
 
 @pytest.fixture(scope="module")

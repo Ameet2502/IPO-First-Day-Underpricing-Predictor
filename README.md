@@ -1,10 +1,28 @@
 # IPO pricing desk
 
-Forecasts the first-day return of a US IPO at the pricing call, shows what each
-candidate price would cost the issuer, compares an IPO with a direct listing and
-a SPAC, and screens eleven exchanges in nine markets for where to list. The page in `web/` runs entirely in the browser.
+Live: https://ameet2502.github.io/IPO-First-Day-Underpricing-Predictor/
 
-## Where things stand (v28, December 2026)
+**India (front page).** Forecasts the listing gain of a main-board IPO from its
+QIB, NII and retail subscription, or from the grey-market premium. On listings
+from January 2024 to October 2026, each forecast from earlier days only:
+
+| Forecast from | Listings | Average miss | R2 | Rank correlation | 90% range held |
+| --- | --- | --- | --- | --- | --- |
+| last year's average | 290 | 20.4 points | 0 | | |
+| subscription, relearned after every listing | 290 | 17.3 | 0.32 | 0.73 | 90% |
+| grey-market premium | 285 | 8.8 | 0.78 | 0.87 | 89% |
+
+The premium is a market price, not a model of ours. It is unofficial and known only the day before
+listing. What was tested here is that nothing we could build on top of it does better.
+Details and weak spots: [model card](reports/production/MODEL_CARD_INDIA.md).
+
+**US.** Forecasts the first-day return at the pricing call, shows what each
+candidate price would cost the issuer, compares an IPO with a direct listing and
+a SPAC, and screens eleven exchanges in nine markets for where to list.
+
+Both pages in `web/` run entirely in the browser.
+
+## The US model (v28, December 2026)
 
 | Version | What it is | Evidence |
 | --- | --- | --- |
@@ -29,10 +47,6 @@ tests whether its own book improves the forecast. It runs on the bank's computer
 sends nothing anywhere, and says "not proven" unless the gain beats chance. On
 made-up data it found no gain in all 200 files with a useless book, and found the gain in
 65% of files where the book was strongly informative (120 deals each). It has never been run on real order-book data.
-
-**India** (`web/india.html`, [model card](reports/production/MODEL_CARD_INDIA.md)): opening gain
-on listing day. On 2024 to 2026 listings it missed by 17.3 points using subscription and 8.8 using
-the grey-market premium, against 20.4 for the market average. The premium is unofficial and is known only the day before listing.
 
 **US second opinion** ([model card](reports/production/MODEL_CARD_NETWORK.md)): a gated neural network
 trained on 1,699 IPOs, on trial beside version 3.2.

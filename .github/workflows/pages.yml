@@ -35,7 +35,7 @@ jobs:
           host = "/".join(api.split("/")[:3]) if api else "'none'"
           csp = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                  f"font-src https://fonts.gstatic.com; img-src data:; connect-src {host}; base-uri 'none'; form-action 'none'")
-          for p in map(pathlib.Path, ("web/index.html", "web/india.html")):
+          for p in map(pathlib.Path, ("web/index.html", "web/us.html")):
               s = p.read_text()
               assert '<meta charset="utf-8">' in s
               p.write_text(s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">', 1))

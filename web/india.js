@@ -27,7 +27,7 @@ globalThis.INDIA = (() => {
 if (globalThis.document) {
   const M = INDIA.model, R = M.record, $ = i => document.getElementById(i), E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pc = (v, k = 0) => { const t = (Math.abs(v) * 100).toFixed(k); return (Number(t) === 0 ? '' : v < 0 ? '−' : '+') + t + '%'; }, rs = v => '₹' + v.toLocaleString('en-IN', { maximumFractionDigits: v < 100 ? 2 : 0 });
-  const EX = [['Example: heavy demand, grey-market price known', 600, 1500, 120, 90, 25, 210], ['Example: heavy demand, no grey-market price', 600, 1500, 120, 90, 25, ''], ['Example: middling demand', 300, 800, 18, 9, 4, ''], ['Example: weak demand', 450, 2500, 1.4, 0.6, 0.9, ''], ['My own numbers']];
+  const EX = [['Example: heavy demand', 600, 1500, 120, 90, 25, ''], ['Example: the same deal, grey-market price known', 600, 1500, 120, 90, 25, 210], ['Example: middling demand', 300, 800, 18, 9, 4, ''], ['Example: weak demand', 450, 2500, 1.4, 0.6, 0.9, ''], ['My own numbers']];
   $('pick').innerHTML = EX.map((x, i) => `<option value="${i}">${x[0]}</option>`).join('');
   const F = ['px', 'sz', 'qib', 'nii', 'ret', 'gmp'], num = i => $(i).value.trim() === '' ? NaN : Number($(i).value);
   const bucket = (v, cuts) => cuts.findIndex(c => v < c);

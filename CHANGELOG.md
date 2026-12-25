@@ -12,6 +12,7 @@
 - New form, "add an India listing". The US form can also take shares offered and
   venture backing.
 - Version 3.2's own forecasts have not changed.
+- India is the front page; the US desk moved to `us.html`.
 
 ## v27, 24 December 2026 (model 3.2)
 

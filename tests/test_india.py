@@ -141,12 +141,14 @@ def test_india_page_in_a_browser(width):
             pytest.skip(f"no browser: {type(e).__name__}")
         page, errors = b.new_page(viewport={"width": width, "height": 900}), []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto((ROOT / "web" / "india.html").as_uri())
+        page.goto((ROOT / "web" / "index.html").as_uri())
         page.wait_for_selector("#steps tr")
+        hot = page.text_content("#r-ret")
+        assert hot.startswith("+") and "subscription" in page.text_content("#r-at")
+        page.select_option("#pick", "1")
         assert page.text_content("#r-ret") == "+35%" and "grey-market" in page.text_content("#r-at")
         page.fill("#gmp", "")
-        assert "subscription" in page.text_content("#r-at")
-        hot = page.text_content("#r-ret")
+        assert page.text_content("#r-ret") == hot
         page.fill("#qib", "1")
         assert page.text_content("#r-ret") != hot
         page.fill("#qib", "")
