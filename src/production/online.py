@@ -155,7 +155,7 @@ def forecast(state: dict, rev: float, pos: str, market: float) -> dict:
 
 
 def add_deal(ticker: str, company: str, date: str, price: float, lo: float, hi: float, close: float,
-             path=FRESH, close_b: float | None = None) -> dict:
+             path=FRESH, close_b: float | None = None, shares: float | None = None, vc: int | None = None) -> dict:
     """Record a finished deal. The next forecast, and the page, learn from it."""
     from datetime import date as Date
     Date.fromisoformat(date)
@@ -166,11 +166,14 @@ def add_deal(ticker: str, company: str, date: str, price: float, lo: float, hi: 
         raise ValueError(f"the two sources disagree on the close: {close} and {close_b}. Check which is the first trading day")
     if Date.fromisoformat(date) > Date.today():
         raise ValueError(f"{date} is in the future")
+    if shares is not None and not (np.isfinite(shares) and 1e8 <= price * shares <= 1e12):
+        raise ValueError("shares offered should be a full count, such as 15000000, and the deal should raise $100M or more")
     if ticker.upper() in set(all_deals()["ticker"]) | set(pd.read_csv(path)["ticker"]):
         raise ValueError(f"{ticker} is already recorded")
     from .allyears import position
     row = {"ticker": ticker.upper(), "company": company, "date": date, "price": price, "vs_midpoint": round(price / ((lo + hi) / 2) - 1, 4),
-           "position": position(price, lo, hi), "close": close, "position_source_words": f"range ${lo:g} to ${hi:g}"}
+           "position": position(price, lo, hi), "close": close, "position_source_words": f"range ${lo:g} to ${hi:g}",
+           "lo": lo, "hi": hi, "shares": shares, "vc": vc}
     pd.concat([pd.read_csv(path), pd.DataFrame([row])]).to_csv(path, index=False)
     return row
 

@@ -26,17 +26,19 @@ jobs:
       - run: pip install -r requirements-lock.txt
       - run: python -m playwright install --with-deps chromium
       - run: python -m src.production export-web
-      - run: python -m pytest -q tests/test_web.py tests/test_memo.py tests/test_service.py tests/test_browser.py
+      - run: python -m pytest -q tests/test_web.py tests/test_memo.py tests/test_service.py tests/test_browser.py tests/test_india.py
       - name: Lock the page down to its own files
         run: |
           python - <<'PY'
           import json, pathlib, re
-          p = pathlib.Path("web/index.html"); s = p.read_text()
           api = re.search(r"memoApi:\s*'([^']*)'", pathlib.Path("web/config.js").read_text()).group(1)
           host = "/".join(api.split("/")[:3]) if api else "'none'"
-          csp = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; "
+          csp = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                  f"font-src https://fonts.gstatic.com; img-src data:; connect-src {host}; base-uri 'none'; form-action 'none'")
-          p.write_text(s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">', 1))
+          for p in map(pathlib.Path, ("web/index.html", "web/india.html")):
+              s = p.read_text()
+              assert '<meta charset="utf-8">' in s
+              p.write_text(s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{csp}">', 1))
           PY
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3

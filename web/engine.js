@@ -39,6 +39,18 @@ globalThis.IPO = (() => {
     return { ...f, rev, where, close, lo, hi, half, wide, at, near, outside: rev < S.line.lo || rev > S.line.hi };
   }
 
+  // Second opinion: four linear experts, and a gate that decides how much each counts. Same sums as src/production/network.py
+  function second(d, vc) {
+    const N = M.network, h = N.heat, mid = (d.lo + d.hi) / 2, cl = (v, a, b) => v == null ? null : Math.min(Math.max(v, a), b);
+    const v = { rev: cl(d.price / mid - 1, -.4, .4), above: +(d.price > d.hi + 1e-9), below: +(d.price < d.lo - 1e-9), up: cl(d.price / d.hi - 1, 0, .4), dn: cl(1 - d.price / d.lo, 0, .4),
+      width: cl((d.hi - d.lo) / mid, 0, .3), size: Math.log(d.price * d.shares), price: Math.log(d.price), vc, m30: cl(h.m30, -.1, .8), m90: cl(h.m90, -.1, .8), m365: cl(h.m365, -.1, .8), h90: h.h90 };
+    const z = N.inputs.map((k, i) => Math.min(Math.max(((v[k] ?? N.fill[k]) - N.mean[i]) / N.sd[i], -4), 4)).concat(1), dot = (W, j) => W.reduce((a, r, i) => a + r[j] * z[i], 0);
+    const f = N.nets.reduce((a, [E, G]) => { const g = E[0].map((_, j) => dot(G, j)), m = Math.max(...g), w = g.map(x => Math.exp(x - m)), t = w.reduce((p, q) => p + q, 0);
+      return a + w.reduce((p, q, j) => p + q / t * dot(E, j), 0); }, 0) / N.nets.length;
+    const half = N.range.k * (Math.max(f, 0) + N.range.floor);
+    return { forecast: f, low: Math.max(f - half, -1), high: f + half };
+  }
+
   // c: { home, cap, raise, revenue, profit3, profit1 (US$ millions), profitable (each of 3 years), dual, biotech, innovative }
   function venues(c) {
     const fx = M.venues.fx, hk = v => v * fx.HKD, cr = v => v * fx.INR / 10, gbp = v => v * fx.GBP, india = c.home === 'india';
@@ -128,5 +140,5 @@ globalThis.IPO = (() => {
   function pull(rev) {
     const c = S.curve; return c.x.map((x, i) => { const r = Math.sqrt(5) * Math.abs(x - rev) / c.ls; return { deal: M.deals[i], like: (1 + r + r * r / 3) * Math.exp(-r) }; }).sort((a, b) => b.like - a.like);
   }
-  return { model: M, spread, pitch, routes, inYear, pull, forecast, check, price, venues, pos };
+  return { model: M, second, spread, pitch, routes, inYear, pull, forecast, check, price, venues, pos };
 })();

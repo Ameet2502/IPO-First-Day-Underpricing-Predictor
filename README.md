@@ -4,7 +4,7 @@ Forecasts the first-day return of a US IPO at the pricing call, shows what each
 candidate price would cost the issuer, compares an IPO with a direct listing and
 a SPAC, and screens eleven exchanges in nine markets for where to list. The page in `web/` runs entirely in the browser.
 
-## Where things stand (v27, December 2026)
+## Where things stand (v28, December 2026)
 
 | Version | What it is | Evidence |
 | --- | --- | --- |
@@ -29,6 +29,13 @@ tests whether its own book improves the forecast. It runs on the bank's computer
 sends nothing anywhere, and says "not proven" unless the gain beats chance. On
 made-up data it found no gain in all 200 files with a useless book, and found the gain in
 65% of files where the book was strongly informative (120 deals each). It has never been run on real order-book data.
+
+**India** (`web/india.html`, [model card](reports/production/MODEL_CARD_INDIA.md)): opening gain
+on listing day. On 2024 to 2026 listings it missed by 17.3 points using subscription and 8.8 using
+the grey-market premium, against 20.4 for the market average. The premium is unofficial and is known only the day before listing.
+
+**US second opinion** ([model card](reports/production/MODEL_CARD_NETWORK.md)): a gated neural network
+trained on 1,699 IPOs, on trial beside version 3.2.
 
 Not investment, legal or listing advice.
 

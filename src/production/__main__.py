@@ -14,6 +14,9 @@
     python -m src.production export-web
     python -m src.production pilot --deals examples/bank_pilot_template.csv      (a bank's own deals and order book)
     python -m src.production forward-test
+    python -m src.production second-test
+    python -m src.production forecast-india --issue-price 600 --size-cr 1500 --qib 80 --nii 60 --retail 20 [--gmp 150]
+    python -m src.production add-india-listing --company NAME --date YYYY-MM-DD --issue-price P --listing-price L --size-cr C --qib Q --nii N --retail R [--gmp G]
     python -m src.production verify-logs
     python -m src.production report
 
@@ -67,6 +70,15 @@ def main(argv=None) -> int:
     sub.add_parser("stress")
     sub.add_parser("export-web")
     sub.add_parser("forward-test")
+    sub.add_parser("second-test")
+    al, fi = sub.add_parser("add-india-listing"), sub.add_parser("forecast-india")
+    for a in ("--company", "--date"):
+        al.add_argument(a, required=True)
+    al.add_argument("--listing-price", type=float, required=True)
+    for p_ in (al, fi):
+        for a in ("--issue-price", "--size-cr", "--qib", "--nii", "--retail"):
+            p_.add_argument(a, type=float, required=True)
+        p_.add_argument("--gmp", type=lambda v: float(v) if v else None, help="grey-market premium in rupees, the day before listing")
     sub.add_parser("pilot").add_argument("--deals", required=True)
     fc = sub.add_parser("forecast")
     ad = sub.add_parser("add-deal")
@@ -76,6 +88,8 @@ def main(argv=None) -> int:
     fc.add_argument("--market", type=float, help="recent average first-day return, as a fraction")
     ad.add_argument("--close", type=float, required=True)
     ad.add_argument("--close-b", type=float, help="the same close from a second source; must agree within 1%%")
+    ad.add_argument("--shares", type=lambda v: float(v) if v else None, help="shares offered, a full count")
+    ad.add_argument("--vc", choices=["yes", "no", ""], default="", help="backed by venture capital?")
     sub.add_parser("health")
     for a in ("--ticker", "--company", "--date"):
         ad.add_argument(a, required=True)
@@ -128,8 +142,20 @@ def main(argv=None) -> int:
             from .export_web import export
             from .online import add_deal
             print(json.dumps(add_deal(args.ticker, args.company, args.date, args.price, args.lo, args.hi, args.close,
-                                      close_b=args.close_b), indent=2))
+                                      close_b=args.close_b, shares=args.shares, vc={"yes": 1, "no": 0}.get(args.vc)), indent=2))
             print(export())
+        elif args.cmd == "second-test":
+            from .second_test import run_india, run_us
+            print(json.dumps({"us": run_us(), "india": run_india()}, indent=2))
+        elif args.cmd == "add-india-listing":
+            from .export_web import export
+            from .india import add_listing
+            print(json.dumps(add_listing(args.company, args.date, args.issue_price, args.listing_price, args.size_cr, args.qib, args.nii, args.retail, args.gmp), indent=2))
+            print(export())
+        elif args.cmd == "forecast-india":
+            from datetime import date
+            from .india import forecast as india_forecast, state
+            print(json.dumps(india_forecast(state()[0], date.today().isoformat(), args.issue_price, args.size_cr, args.qib, args.nii, args.retail, args.gmp), indent=2))
         elif args.cmd == "health":
             from .health import health
             from .online import all_deals, backtest

@@ -1,5 +1,18 @@
 # Changes
 
+## v28, 25 December 2026
+
+- **India page.** Forecasts the listing gain of a main-board IPO from how many
+  times it was subscribed, or from the grey-market premium. On 285 to 290
+  listings from 2024 to 2026: average miss 17.3 points from subscription, 8.8 from
+  the premium, 20.4 for the market average. It relearns after every listing.
+- **Second opinion on US deals.** A gated neural network trained on 1,699 IPOs,
+  shown beside version 3.2 and on trial against it.
+- Both have a locked test on the first 40 deals from 28 December 2026.
+- New form, "add an India listing". The US form can also take shares offered and
+  venture backing.
+- Version 3.2's own forecasts have not changed.
+
 ## v27, 24 December 2026 (model 3.2)
 
 - **Fixed a real fault in the range.** Every deal had the same range, plus or

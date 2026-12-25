@@ -1,0 +1,54 @@
+# A form for adding a finished Indian main-board listing: Actions > add an India listing > Run workflow.
+# The model relearns from it and the public page is rebuilt.
+name: add an India listing
+on:
+  workflow_dispatch:
+    inputs:
+      company: { description: "Company name", required: true }
+      date: { description: "Listing day, like 2027-01-20", required: true }
+      issue_price: { description: "Issue price in rupees", required: true }
+      listing_price: { description: "Opening price on listing day, in rupees (NSE)", required: true }
+      size_cr: { description: "Issue size in rupees crore", required: true }
+      qib: { description: "QIB subscription, times", required: true }
+      nii: { description: "NII or HNI subscription, times", required: true }
+      retail: { description: "Retail subscription, times", required: true }
+      gmp: { description: "Grey-market premium in rupees the day before listing (optional)", required: false }
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: add-deal, cancel-in-progress: false }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements-lock.txt }
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }
+      - run: pip install -r requirements-lock.txt
+      - name: Check the listing, add it and relearn
+        env:                       # values go in as data, never as part of a command
+          COMPANY: ${{ inputs.company }}
+          DATE: ${{ inputs.date }}
+          ISSUE: ${{ inputs.issue_price }}
+          LISTING: ${{ inputs.listing_price }}
+          SIZE: ${{ inputs.size_cr }}
+          QIB: ${{ inputs.qib }}
+          NII: ${{ inputs.nii }}
+          RETAIL: ${{ inputs.retail }}
+          GMP: ${{ inputs.gmp }}
+        run: |
+          python -m src.production add-india-listing "--company=$COMPANY" "--date=$DATE" "--issue-price=$ISSUE" "--listing-price=$LISTING" \
+            "--size-cr=$SIZE" "--qib=$QIB" "--nii=$NII" "--retail=$RETAIL" "--gmp=$GMP"
+          python -m pytest -q tests/test_india.py
+      - name: Save and rebuild the page
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/india web/model.js web/india-model.js artifacts reports/production/stress_test_v3.json reports/production/range_check_v3.json
+          git commit -m "Add a finished India listing and relearn"
+          git push
+          gh workflow run page

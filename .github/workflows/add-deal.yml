@@ -12,6 +12,8 @@ on:
       price: { description: "Final offer price", required: true }
       close: { description: "First-day close, source 1 (such as IPOScoop)", required: true }
       close_b: { description: "First-day close, source 2 (such as Nasdaq.com)", required: true }
+      shares: { description: "Shares offered, a full count like 15000000 (optional)", required: false }
+      vc: { description: "Backed by venture capital?", type: choice, options: ["", "yes", "no"], required: false }
 permissions:
   contents: write
   actions: write
@@ -37,16 +39,18 @@ jobs:
           PRICE: ${{ inputs.price }}
           CLOSE: ${{ inputs.close }}
           CLOSE_B: ${{ inputs.close_b }}
+          SHARES: ${{ inputs.shares }}
+          VC: ${{ inputs.vc }}
         run: |
           python -m src.production add-deal "--ticker=$TICKER" "--company=$COMPANY" "--date=$DATE" "--lo=$LO" "--hi=$HI" \
-            "--price=$PRICE" "--close=$CLOSE" "--close-b=$CLOSE_B"
+            "--price=$PRICE" "--close=$CLOSE" "--close-b=$CLOSE_B" "--shares=$SHARES" "--vc=$VC"
           python -m pytest -q tests/test_web.py tests/test_service.py
       - name: Save and rebuild the page
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fresh web/model.js artifacts reports/production/stress_test_v3.json reports/production/range_check_v3.json
+          git add data/fresh web/model.js web/india-model.js artifacts reports/production/stress_test_v3.json reports/production/range_check_v3.json
           git commit -m "Add a finished deal and refit"
           git push
           gh workflow run page

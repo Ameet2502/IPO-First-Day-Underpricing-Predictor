@@ -1,0 +1,77 @@
+{
+ "period": "January 2024 to October 2026",
+ "market_miss": 0.204,
+ "subscription": {
+  "n": 290,
+  "miss": 0.173,
+  "rank": 0.73,
+  "r2": 0.32,
+  "held": 0.9
+ },
+ "grey": {
+  "n": 285,
+  "miss": 0.088,
+  "rank": 0.87,
+  "r2": 0.78,
+  "held": 0.89,
+  "within10": 0.71
+ },
+ "by_qib": [
+  {
+   "group": "under 5 times",
+   "n": 73,
+   "average": -0.03,
+   "below": 36
+  },
+  {
+   "group": "5 to 30 times",
+   "n": 59,
+   "average": 0.037,
+   "below": 17
+  },
+  {
+   "group": "30 to 100 times",
+   "n": 51,
+   "average": 0.145,
+   "below": 5
+  },
+  {
+   "group": "over 100 times",
+   "n": 107,
+   "average": 0.386,
+   "below": 2
+  }
+ ],
+ "by_grey": [
+  {
+   "group": "zero or negative",
+   "n": 50,
+   "average": -0.064,
+   "below": 32
+  },
+  {
+   "group": "up to 5%",
+   "n": 52,
+   "average": 0.0,
+   "below": 22
+  },
+  {
+   "group": "5% to 20%",
+   "n": 84,
+   "average": 0.1,
+   "below": 4
+  },
+  {
+   "group": "20% to 50%",
+   "n": 79,
+   "average": 0.319,
+   "below": 1
+  },
+  {
+   "group": "over 50%",
+   "n": 20,
+   "average": 0.894,
+   "below": 0
+  }
+ ]
+}

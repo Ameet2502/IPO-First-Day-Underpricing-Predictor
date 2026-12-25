@@ -1,0 +1,26 @@
+{
+ "written_at_utc": "2026-12-25T01:37Z",
+ "first_day": "2026-12-28",
+ "deals_needed": 40,
+ "network_sha256": "003569861acab883c90c5e8ff4be0b84fab69237b17b79cee747420d994a158c",
+ "india_base_sha256": "b21a20a3a9b9a69fdeb5856eab6e667623e681d25039e37822a2a56d6845fd57",
+ "india_benchmark": 0.137152,
+ "india_settings": {
+  "half_life_years": 3.0,
+  "penalty": 10.0,
+  "gain_cap": 1.5,
+  "inputs": [
+   "h3",
+   "h12",
+   "size",
+   "qib",
+   "nii",
+   "retail",
+   "hot"
+  ]
+ },
+ "us_rule": "The network replaces 3.2 only if it removes squared error against 3.2 with a 95% interval all above zero, on the first 40 deals of forward_test.py",
+ "india_rule": "PASS if the subscription model removes squared error against the average gain of the last year, and its rank correlation is above zero with one-sided p below 0.05, on the first 40 NSE or BSE main-board listings from first_day, every one added. It keeps learning as listings arrive; each forecast uses only earlier ones",
+ "scored": "once, when the 40th is in",
+ "sha256": "fe16ce8ca65e55abc337500e52e8e46f1d04ee7647b151d303bad22da26f4b3a"
+}

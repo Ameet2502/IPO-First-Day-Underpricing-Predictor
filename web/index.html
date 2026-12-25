@@ -4,62 +4,13 @@
 <title>IPO pricing desk</title>
 <meta name="claude:search" content="A pricing tool for US IPOs. Enter the filing range, price and size to get the expected first-day return, a likely range, money left on the table and the chance of closing below the offer. Also screens which stock exchange a company could list on, and shows the forecast's track record. Steel grey, black and red, like an instrument panel.">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#454d54,#a9b2ba);--panel:light-dark(#fff,#22272b);--deep:light-dark(#0c0e10,#000);--line:light-dark(#aeb7be,#3c444b);--red:light-dark(#ad130b,#ff5a4d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:16px}
-h1,h2,h3,.num{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:26px}h2{font-size:clamp(26px,3.4vw,38px);max-width:24ch}h3{font-size:18px}
-p{margin:0;max-width:68ch}a{color:inherit}
-.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:14px}
-nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-left:auto}nav a{flex:none;padding:10px 0;text-underline-offset:5px}
-.desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2px;background:var(--line);border-block:2px solid var(--ink)}
-.read{background:var(--deep);color:#fff;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:14px}
-.read .num{font-size:clamp(72px,11vw,150px);letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
-.read p{color:#c9d1d8}.read b{color:#fff}
-.gauge{margin-top:auto;position:relative;height:74px;border-bottom:2px solid #6d767e}.gauge i{position:absolute;bottom:0;height:34px;background:#4a5259}.gauge b{position:absolute;bottom:0;width:4px;height:48px;background:#ff5a4d}.gauge span{position:absolute;bottom:52px;font-size:14px;color:#c9d1d8;transform:translateX(-50%);white-space:nowrap}.gauge u{position:absolute;bottom:0;width:2px;height:48px;background:#fff}
-.side{background:var(--bg);display:grid;gap:2px;background:var(--line);align-content:stretch}
-form{background:var(--panel);padding:20px clamp(16px,2.4vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr));gap:14px}
-label{display:grid;gap:4px;font-size:14px;color:var(--mute);align-content:end}
-input,select,button,textarea{font:500 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;min-height:44px;padding:8px 10px;width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-button{cursor:pointer;width:auto;padding-inline:18px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--red);margin:0}
-.wide{grid-column:1/-1}.tick{display:flex;gap:10px;align-items:center;min-height:44px}
-.strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-.strips div{background:var(--panel);padding:14px clamp(12px,1.8vw,22px)}.strips span{display:block;font-size:14px;color:var(--mute)}
-.strips .num{font-size:clamp(20px,2.4vw,30px);font-variant-numeric:tabular-nums}
-#flags{background:var(--red);color:light-dark(#fff,#000);padding:12px clamp(16px,2.4vw,28px)}#flags:empty{display:none}#flags p+p{margin-top:6px}
-section{padding-block:clamp(36px,5vw,68px)}section+section{border-top:2px solid var(--ink)}
-.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}
-.lead{margin-top:12px;color:var(--mute)}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font-weight:500;color:var(--mute);font-size:14px;text-align:right;vertical-align:bottom}
-td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
-tr.on td{font-weight:600;border-bottom-color:var(--red);box-shadow:inset 0 -2px var(--red)}
-.scroll{overflow-x:auto}.tall{max-height:460px;overflow:auto;border-block:1px solid var(--line)}
-.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:12px;align-items:center;padding:7px 0;font-variant-numeric:tabular-nums}
-.bar i{display:block;height:16px;background:var(--ink)}.bar i.r{background:var(--red)}.bar b{text-align:right;font-weight:600}
-.stack{display:grid;gap:14px;margin-top:14px}
-svg{display:block;width:100%;height:340px;font:13px Inter,sans-serif}
-.venue{display:grid;grid-template-columns:minmax(0,13em) 6.5em minmax(0,1fr) minmax(0,11em);gap:6px 22px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
-.venue p{font-size:15px}.venue .also{color:var(--mute)}.tag{font-weight:600}.tag.no{color:var(--red)}.venue small,small{font-size:14px;color:var(--mute)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);margin-top:24px;border:2px solid var(--line)}.three>div{background:var(--panel);padding:20px clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:10px}.three .num{font-size:clamp(26px,3vw,36px)}.three>div.best{box-shadow:inset 0 4px var(--red)}
-.pitch{background:var(--deep);color:#fff;padding:22px clamp(16px,2.4vw,28px);margin-top:2px}.pitch h3{font-size:clamp(20px,2.4vw,28px)}.pitch p{margin-top:8px;color:#c9d1d8}
-.work td:nth-child(2){text-align:left;color:var(--mute)}.work th:nth-child(2){text-align:left}.work td:last-child{font-weight:600;white-space:nowrap}.work tr.on td:nth-child(2){color:var(--ink);font-weight:500}
-.nine td{text-align:left;vertical-align:top}.nine th{text-align:left}.nine b{display:block}.nine b.f{color:var(--red)}
-textarea{min-height:250px;line-height:1.5;font-weight:400;background:var(--panel)}
-footer{background:var(--deep);color:#c9d1d8;padding-block:34px}footer p+p{margin-top:10px}
-@media(max-width:860px){.desk,.cols{grid-template-columns:minmax(0,1fr)}.venue{grid-template-columns:minmax(0,1fr) auto}.venue div:nth-child(n+3){grid-column:1/-1}nav{margin-left:0;width:100%}.three{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:480px){.strips{grid-template-columns:repeat(2,minmax(0,1fr))}td,th{padding-right:6px;font-size:14px}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}}
-</style></head><body>
-<header><div class="wrap"><h1>IPO pricing desk</h1><nav aria-label="Sections"><a href="#price">Price a deal</a><a href="#working">The working</a><a href="#route">Route</a><a href="#list">Where to list</a><a href="#record">Track record</a><a href="#stress">Stress tests</a><a href="#limits">Limits</a></nav></div></header>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap"><h1>IPO pricing desk</h1><nav aria-label="Sections"><a href="india.html">India</a><a href="#price">Price a deal</a><a href="#working">The working</a><a href="#route">Route</a><a href="#list">Where to list</a><a href="#record">Track record</a><a href="#stress">Stress tests</a><a href="#limits">Limits</a></nav></div></header>
 
 <main>
 <div class="desk" id="price">
-  <div class="read" aria-live="polite"><p id="r-at"></p><div class="num" id="r-ret"></div><p id="r-range"></p><p id="r-plain"></p><div class="gauge" id="gauge"></div></div>
+  <div class="read" aria-live="polite"><p id="r-at"></p><div class="num" id="r-ret"></div><p id="r-range"></p><p id="r-plain"></p><p id="r-second"></p><div class="gauge" id="gauge"></div></div>
   <div class="side">
     <form id="f" onsubmit="return false">
       <label class="wide" for="pick">Start from<select id="pick"></select></label>
@@ -68,6 +19,7 @@ footer{background:var(--deep);color:#c9d1d8;padding-block:34px}footer p+p{margin
       <label for="px">Price the book supports ($)<input id="px" type="number" inputmode="decimal" step="0.5" value="22"></label>
       <label for="sh">Shares offered (millions)<input id="sh" type="number" inputmode="decimal" step="1" value="15"></label>
       <label for="mk">Recent average IPO pop (%)<input id="mk" type="number" inputmode="decimal" step="1" value="20"></label>
+      <label for="vc">Venture capital backed<select id="vc"><option value="">Not sure</option><option value="1">Yes</option><option value="0">No</option></select></label>
       <label class="wide" for="set"><span>Price you would set: <b id="set-v"></b></span><input id="set" type="range"></label>
     </form>
     <div id="flags" role="status"></div>
@@ -175,12 +127,13 @@ const read=()=>({lo:num('lo'),hi:num('hi'),price:num('px'),shares:num('sh')*1e6,
 function slider(d){const lo=Math.max(5,Math.floor(Math.min(d.lo*.9,d.price*.85)*4)/4),hi=Math.ceil(Math.max(d.hi*1.2,d.price*1.2)*4)/4;const s=$('set');s.min=lo;s.max=hi;s.step=.25;if(!touched)s.value=d.price}
 function draw(){
  const d=read(),bad=IPO.check(d);
- if(bad.length){$('flags').innerHTML=bad.map(t=>`<p>${E(t)}</p>`).join('');$('r-ret').textContent='–';$('r-at').textContent='Something in the deal needs fixing first.';$('r-range').textContent=$('r-plain').textContent=$('gauge').textContent='';for(const i of['strips','ladder','weak','parts','near','curve','steps','inyear','routes','route-note'])$(i).innerHTML='';if(!edited)$('note').value='';$('set').disabled=true;return}
+ if(bad.length){$('flags').innerHTML=bad.map(t=>`<p>${E(t)}</p>`).join('');$('r-ret').textContent='–';$('r-at').textContent='Something in the deal needs fixing first.';$('r-range').textContent=$('r-second').textContent=$('r-plain').textContent=$('gauge').textContent='';for(const i of['strips','ladder','weak','parts','near','curve','steps','inyear','routes','route-note'])$(i).innerHTML='';if(!edited)$('note').value='';$('set').disabled=true;return}
  $('set').disabled=false;slider(d);
  const r=IPO.price(d),p=touched?Number($('set').value):d.price,a=r.at(p);
  $('set-v').textContent=usd(p);
  $('r-at').textContent=`Expected first-day return at ${usd(p)}`;$('r-ret').textContent=pc(a.ret);
  $('r-range').innerHTML=`Nine times in ten, between <b>${pc(a.lo)}</b> and <b>${pc(a.hi)}</b>.`;
+ const vc=$('vc').value,s2=IPO.second(d,vc===''?null:Number(vc)),at2=v=>d.price*(1+v)/p-1;$('r-second').innerHTML=`Second opinion, a neural network on trial: <b>${pc(at2(s2.forecast))}</b>, between ${pc(at2(s2.low))} and ${pc(at2(s2.high))}.`;
  const gx=v=>Math.min(100,Math.max(0,(v+.5)/1.9*100));$('gauge').innerHTML=`<i style="left:${gx(a.lo)}%;width:${gx(a.hi)-gx(a.lo)}%"></i><u style="left:${gx(0)}%"></u><b style="left:${gx(a.ret)}%"></b><span style="left:${gx(0)}%">offer price</span>`;
  $('r-plain').textContent=a.ret>.25?`Buyers get most of the gain. The company could be giving up about ${big(a.left)}.`:a.ret>.05?'A normal first day: enough to reward buyers without giving much away.':a.ret>=0?'Little cushion. Small bad news would push it below the offer.':'Priced past where the book looks likely to hold.';
  const fl=[];const g=(p/((d.lo+d.hi)/2)-1);
@@ -252,6 +205,7 @@ Closest past deals: ${r.near.slice(0,3).map(t=>`${t.n} (${pc(t.y)})`).join(', ')
 ${fl.length?'\nWatch: '+fl.join(' ')+'\n':''}
 Not in this forecast: the order book, the VIX, sector news. The desk's view of the book comes first.`}
 for(const i of['lo','hi','px','sh','mk'])$(i).addEventListener('input',()=>{if(i!=='mk')$('pick').value='own';touched=false;edited=false;draw()});
+$('vc').addEventListener('change',()=>draw());
 $('set').addEventListener('input',()=>{touched=true;edited=false;draw()});
 $('note').addEventListener('input',()=>{edited=true});
 const pick=()=>{const e=EX[Number($('pick').value)];if(!e)return;$('lo').value=e[1];$('hi').value=e[2];$('px').value=e[3];$('sh').value=e[4];touched=false;edited=false;draw()};
@@ -282,7 +236,7 @@ $('rec-text').textContent=`${S.n} deals from 2021 to 2026, each forecast using o
 $('deals').innerHTML=M.deals.filter(t=>t.then!=null).reverse().map(t=>`<tr${Math.abs(t.y-t.then)>M.range.k*IPO.spread(t.then)?' class="on"':''}><td>${E(t.n)}<br><small>${t.d}</small></td><td>${pc(t.rev)}</td><td>${pc(t.then)}</td><td>${pc(t.y)}</td></tr>`).join('');
 $('periods').innerHTML=Object.entries(M.stress.hold_out_each_period).sort((a,b)=>a[0].slice(0,4)-b[0].slice(0,4)).map(([k,v])=>`<div class="bar"><span>${k.replace('-',' to 20')} <small>(${v.n})</small></span><i style="width:${Math.max(0,v.r2)*100}%"></i><b>${Math.round(v.r2*100)}%</b></div>`).join('');
 $('v1').textContent=`Version one was a machine-learning model trained on 28 deals. It passed a frozen test, then failed ${M.v1.of-M.v1.passed} of ${M.v1.of} stress tests: it ignored market conditions, and removing one training deal could wipe out its score.`;
-$('lim').innerHTML=[['It is not precise.',`Most forecasts miss by a double-digit number of points. Use the range, not the single figure. The hotter the deal, the wider the range.`],['It does not see the order book.','The desk knows how many times covered the deal is and at what price. A bank can test on its own computer whether its order books improve this forecast; the tool for that is in the code.'],['It does not react to a crash.','You can enter a colder IPO market, but it has no view of the VIX or the day\'s news.'],['It can miss badly on hype.','Figma priced 25% above midpoint and rose 250%. Gemini priced 56% above and rose 14%.'],['Its edge is small.',`On ${M.gap.n} deals it had never seen, it missed by ${(M.gap.mae*100).toFixed(1)} points on average, against ${(M.gap.mae_benchmark*100).toFixed(1)} for guessing the market average. It ranks deals better than it sizes them. Counting big misses more heavily, it removed ${Math.round(M.gap.r2*100)}% of the error, and chance alone could explain that: the plausible range runs from ${pc(M.gap.r2_ci95[0])} to ${pc(M.gap.r2_ci95[1])}. ${M.forward.verdict==='WAITING'?`The next test is locked: the first ${M.forward.needed} IPOs from 28 December 2026. ${M.forward.n} are in so far, and no score is shown until all are.`:`The next locked test, on ${M.forward.n} later IPOs, ended in a ${M.forward.verdict.toLowerCase()}.`}`]].map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+$('lim').innerHTML=[['It is not precise.',`Most forecasts miss by a double-digit number of points. Use the range, not the single figure. The hotter the deal, the wider the range.`],['It does not see the order book.','The desk knows how many times covered the deal is and at what price. A bank can test on its own computer whether its order books improve this forecast; the tool for that is in the code.'],['The second opinion is on trial.',`A neural network trained on ${M.network.trained_on.toLocaleString('en-US')} US IPOs since 2000. On 414 deals from 2019 to 2025 that it had not trained on, it missed by 23 points on average, against 29 for the market average and 25 for a one-line rule. On the newest 108 it did no better than the main forecast. ${M.second.verdict==='WAITING'?`It takes over only if it wins on the first ${M.second.needed} IPOs from 28 December 2026; ${M.second.n} are in.`:`On the first ${M.second.n} IPOs after that the verdict was: ${M.second.verdict.toLowerCase()}.`}`],['It does not react to a crash.','You can enter a colder IPO market, but it has no view of the VIX or the day\'s news.'],['It can miss badly on hype.','Figma priced 25% above midpoint and rose 250%. Gemini priced 56% above and rose 14%.'],['Its edge is small.',`On ${M.gap.n} deals it had never seen, it missed by ${(M.gap.mae*100).toFixed(1)} points on average, against ${(M.gap.mae_benchmark*100).toFixed(1)} for guessing the market average. It ranks deals better than it sizes them. Counting big misses more heavily, it removed ${Math.round(M.gap.r2*100)}% of the error, and chance alone could explain that: the plausible range runs from ${pc(M.gap.r2_ci95[0])} to ${pc(M.gap.r2_ci95[1])}. ${M.forward.verdict==='WAITING'?`The next test is locked: the first ${M.forward.needed} IPOs from 28 December 2026. ${M.forward.n} are in so far, and no score is shown until all are.`:`The next locked test, on ${M.forward.n} later IPOs, ended in a ${M.forward.verdict.toLowerCase()}.`}`]].map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
 $('build').textContent=`Model ${M.version}, build ${M.sha256.slice(0,8)}. Learned from ${M.deals.length} deals, the last on ${new Date(M.last_deal+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. Over the last ${M.health.window} deals it missed by ${(M.health.miss*100).toFixed(0)} points on average, against ${(M.health.benchmark_miss*100).toFixed(0)} for guessing the market average.`;
 venues();years();draw();
 const ro=new ResizeObserver(()=>{const d=read();years();if(!IPO.check(d).length)chart(d,IPO.price(d))});ro.observe($('curve'));
