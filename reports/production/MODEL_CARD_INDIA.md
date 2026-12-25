@@ -7,7 +7,7 @@
 | Predicts | opening gain on listing day, main-board IPOs on NSE and BSE |
 | Subscription forecast | ridge line on seven inputs: average gain of the last 3 and 12 months of listings, issue size, QIB, NII and retail subscription, and whether QIB passed 50 times. Relearned after every listing; a listing counts half after 3 years |
 | Grey-market forecast | the unofficial premium the day before listing, divided by the issue price, with nothing added |
-| Learned from | 604 listings, 9 March 2012 to 8 October 2026 |
+| Learned from | 604 listings, 9 March 2012 to 8 October 2026, then every listing added since (`data/india/listings.csv`) |
 | Data | compiled from Chittorgarh and InvestorGain in github.com/Aarti-panchal01/ipo-listing-predictor. No licence is stated, so only sums are kept here (`data/india/base.json`) |
 
 ## Evidence
@@ -27,6 +27,13 @@ Read it with these in mind:
 - Nothing beat the plain grey-market premium by more than chance.
 - One shared model for the US and India was no better for the US and worse for India, so they are separate.
 - Checked against github.com/soul991/OPI: opening gains agree within 1 point on 89% of 507 listings, grey-market quotes within 5 points on 94% of 310.
+
+**Newest listings.** The model was finished before the 38 main-board listings of 21 October to
+24 December 2026 were collected. Forecast one day at a time: subscription missed by 8.9 points, the
+grey-market price by 3.5 (37 listings), the year's average by 12.6. Both 90% ranges held every time.
+It was a calm spell, so all misses are small, and with 38 listings the subscription gain could still
+be chance (R2 0.44, 95% interval -0.40 to +0.74). Prices were checked across three public trackers
+and subscription across two or more. No SME issues, REITs or InvITs.
 
 ## Weaknesses
 

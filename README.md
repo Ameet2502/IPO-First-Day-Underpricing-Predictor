@@ -12,6 +12,9 @@ from January 2024 to October 2026, each forecast from earlier days only:
 | subscription, relearned after every listing | 290 | 17.3 | 0.32 | 0.73 | 90% |
 | grey-market premium | 285 | 8.8 | 0.78 | 0.87 | 89% |
 
+On the 38 newest listings (21 October to 24 December 2026), collected after the model was finished,
+the misses were 12.6, 8.9 and 3.5 points in the same order.
+
 The premium is a market price, not a model of ours. It is unofficial and known only the day before
 listing. What was tested here is that nothing we could build on top of it does better.
 Details and weak spots: [model card](reports/production/MODEL_CARD_INDIA.md).

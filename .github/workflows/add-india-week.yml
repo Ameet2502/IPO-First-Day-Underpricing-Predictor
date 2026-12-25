@@ -1,0 +1,36 @@
+# Adds several finished Indian main-board listings in one go. One bad row and nothing is saved.
+# The weekly update uses this form: Actions > add India listings > Run workflow.
+name: add India listings
+on:
+  workflow_dispatch:
+    inputs:
+      rows: { description: "NAME,DATE,ISSUE,OPEN,SIZE,QIB,NII,RETAIL,GMP; next one (GMP may be empty)", required: true }
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: add-deal, cancel-in-progress: false }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements-lock.txt }
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }
+      - run: pip install -r requirements-lock.txt
+      - name: Check the listings, add them and relearn
+        env: { ROWS: "${{ inputs.rows }}" }      # goes in as data, never as part of a command
+        run: |
+          python -m src.production add-india-listings "--rows=$ROWS"
+          python -m pytest -q tests/test_india.py
+      - name: Save and rebuild the page
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/india web/model.js web/india-model.js artifacts reports/production/stress_test_v3.json reports/production/range_check_v3.json
+          git commit -m "Add finished India listings and relearn"
+          git push
+          gh workflow run page

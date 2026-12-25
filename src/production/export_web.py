@@ -73,10 +73,22 @@ def tidy(x):
     return round(float(x), 10) if isinstance(x, float) else x
 
 
+def fresh_score(rows: list[dict]) -> dict | None:
+    """How the listings added since the model was built turned out, against the average of the year before them."""
+    if not rows:
+        return None
+    base = json.loads(india.BASE.read_text())
+    avg = india.heat(base["months"], india.month(rows[0]["date"]))[1]
+    miss = lambda pairs: float(np.mean([abs(a - b) for a, b in pairs])) if pairs else None  # noqa: E731
+    grey = [(r["actual"], r["grey"]) for r in rows if r["grey"] is not None]
+    return {"n": len(rows), "first": rows[0]["date"], "last": rows[-1]["date"], "subscription": miss([(r["actual"], r["subscription"]) for r in rows]),
+            "grey": miss(grey), "grey_n": len(grey), "average": miss([(r["actual"], avg) for r in rows])}
+
+
 def india_page() -> dict:
     s, rows = india.state()
     return {"line": india.solve(s["moments"]), "names": list(india.NAMES), "months": s["months"], "floor": india.FLOOR,
-            "width": {k: india.width(v) for k, v in s["misses"].items()}, "listings": s["listings"], "last": s["last"], "added": rows, "test": second_test.run_india(),
+            "width": {k: india.width(v) for k, v in s["misses"].items()}, "listings": s["listings"], "last": s["last"], "added": rows, "fresh": fresh_score(rows), "test": second_test.run_india(),
             "record": json.loads((REPO_ROOT / "data" / "india" / "record.json").read_text())}
 
 

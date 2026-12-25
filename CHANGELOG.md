@@ -13,6 +13,8 @@
   venture backing.
 - Version 3.2's own forecasts have not changed.
 - India is the front page; the US desk moved to `us.html`.
+- Added the 38 main-board listings of 21 October to 24 December 2026, and a scorecard for listings added after the model was built.
+- New form "add India listings" takes a whole week of listings at once: all are saved or none. The same company under two spellings is refused.
 
 ## v27, 24 December 2026 (model 3.2)
 

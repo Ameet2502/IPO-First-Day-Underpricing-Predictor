@@ -17,6 +17,7 @@
     python -m src.production second-test
     python -m src.production forecast-india --issue-price 600 --size-cr 1500 --qib 80 --nii 60 --retail 20 [--gmp 150]
     python -m src.production add-india-listing --company NAME --date YYYY-MM-DD --issue-price P --listing-price L --size-cr C --qib Q --nii N --retail R [--gmp G]
+    python -m src.production add-india-listings --rows "NAME,DATE,ISSUE,OPEN,SIZE,QIB,NII,RETAIL,GMP; NAME,..."
     python -m src.production verify-logs
     python -m src.production report
 
@@ -79,6 +80,7 @@ def main(argv=None) -> int:
         for a in ("--issue-price", "--size-cr", "--qib", "--nii", "--retail"):
             p_.add_argument(a, type=float, required=True)
         p_.add_argument("--gmp", type=lambda v: float(v) if v else None, help="grey-market premium in rupees, the day before listing")
+    sub.add_parser("add-india-listings").add_argument("--rows", required=True)
     sub.add_parser("pilot").add_argument("--deals", required=True)
     fc = sub.add_parser("forecast")
     ad = sub.add_parser("add-deal")
@@ -151,6 +153,11 @@ def main(argv=None) -> int:
             from .export_web import export
             from .india import add_listing
             print(json.dumps(add_listing(args.company, args.date, args.issue_price, args.listing_price, args.size_cr, args.qib, args.nii, args.retail, args.gmp), indent=2))
+            print(export())
+        elif args.cmd == "add-india-listings":
+            from .export_web import export
+            from .india import add_listings
+            print(json.dumps(add_listings(args.rows), indent=2))
             print(export())
         elif args.cmd == "forecast-india":
             from datetime import date

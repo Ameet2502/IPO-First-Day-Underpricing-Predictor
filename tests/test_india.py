@@ -55,8 +55,9 @@ def test_india_learns_after_a_listing_but_not_before(tmp_path, monkeypatch):
     monkeypatch.setattr(I, "Date", type("D", (date,), {"today": classmethod(lambda c: date(2027, 3, 1))}))
     I.add_listing(**ROW, path=p)
     one, rows = I.state()
-    I.add_listing(**{**ROW, "company": "Same Day", "listing_price": 380.0}, path=p)
+    I.add_listing(**{**ROW, "company": "Same Day", "size_cr": 950.0, "listing_price": 380.0}, path=p)
     _, both = I.state()
+    assert len(before) == base["listings"] - json.loads(I.BASE.read_text())["listings"]
     assert one["listings"] == base["listings"] + 1 and one["moments"]["n"] != base["moments"]["n"]
     a, b = (next(r for r in x if r["company"] == "Test Co")["subscription"] for x in (rows, both))
     assert a == b                                            # a listing on the same day changes nothing
@@ -124,6 +125,26 @@ def test_second_tests_are_locked_and_wait(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "LOCK", tmp_path / "s.json")
     with pytest.raises(RuntimeError, match="edited"):
         S.load_lock()
+
+
+def test_fresh_score_uses_the_average_known_before_them():
+    from src.production.export_web import fresh_score
+    rows = [{"date": "2027-01-20", "actual": 0.1, "subscription": 0.2, "grey": None}, {"date": "2027-01-21", "actual": 0.3, "subscription": 0.2, "grey": 0.25}]
+    f = fresh_score(rows)
+    assert f["n"] == 2 and f["grey_n"] == 1 and f["subscription"] == pytest.approx(0.1) and f["grey"] == pytest.approx(0.05) and fresh_score([]) is None
+
+
+def test_several_listings_are_saved_together_or_not_at_all(tmp_path):
+    p = tmp_path / "new.csv"
+    p.write_text(",".join(I.COLUMNS) + "\n")
+    good = "Alpha Works Ltd,2026-10-20,100,110,500,20,10,5,12; Beta (India) Ltd,2026-10-21,200,190,700,2,1,1,"
+    assert len(I.add_listings(good, path=p)) == 2
+    saved = p.read_text()
+    for bad in ("Gamma,2026-10-22,100,120,500,1,1,1; Alpha Works Limited,2026-10-20,100,110,500,20,10,5", "Gamma,2026-10-22,100,120", "Gamma,2026-10-22,abc,1,1,1,1,1",
+                "=Gamma,2026-10-22,100,120,500,1,1,1", ";"):
+        with pytest.raises(ValueError):
+            I.add_listings(bad, path=p)
+        assert p.read_text() == saved
 
 
 def test_no_source_rows_are_published():

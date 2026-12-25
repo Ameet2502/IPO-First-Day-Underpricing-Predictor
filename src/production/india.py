@@ -14,6 +14,7 @@ which is all a ridge line needs. New listings are kept in full in data/india/lis
 from __future__ import annotations
 
 import json
+import re
 from datetime import date as Date
 
 import numpy as np
@@ -108,6 +109,12 @@ def forecast(s: dict, day: str, issue_price, size_cr, qib, nii, retail, gmp=None
             for h in [width(s["misses"][k]) * (max(f, 0) + FLOOR[k])]}
 
 
+def plain(name: str) -> str:
+    """A company name without case, punctuation, brackets or "Ltd", so one listing cannot be added under two spellings."""
+    words = re.sub(r"[^a-z0-9 ]", "", re.sub(r"\(.*?\)", " ", name.lower()).replace("&", " and ").replace(".", "")).split()
+    return " ".join(w for w in words if w not in ("ltd", "limited", "india", "the"))
+
+
 def add_listing(company, date, issue_price, listing_price, size_cr, qib, nii, retail, gmp=None, path=NEW) -> dict:
     nums = dict(issue_price=issue_price, listing_price=listing_price, size_cr=size_cr)
     if not all(np.isfinite(v) and v > 0 for v in nums.values()) or not all(np.isfinite(v) and 0 <= v < 5000 for v in (qib, nii, retail)):
@@ -121,11 +128,31 @@ def add_listing(company, date, issue_price, listing_price, size_cr, qib, nii, re
     if date <= json.loads(BASE.read_text())["last"]:
         raise ValueError(f"the model already covers listings up to {json.loads(BASE.read_text())['last']}")
     d = pd.read_csv(path)
-    if company.strip().lower() in set(d["company"].str.lower()):
+    if not plain(company) or re.search(r"[<>=\n\r]", company):
+        raise ValueError("that company name does not look right")
+    if plain(company) in set(d["company"].map(plain)) or ((d["date"] == date) & (d["issue_price"] == issue_price) & (d["size_cr"] == size_cr)).any():
         raise ValueError(f"{company} is already recorded")
     row = dict(zip(COLUMNS, (company.strip(), date, issue_price, listing_price, size_cr, qib, nii, retail, gmp)))
     pd.concat([d, pd.DataFrame([row])]).to_csv(path, index=False)
     return row
+
+
+def add_listings(text: str, path=NEW) -> list[dict]:
+    """Several listings at once, separated by ";", fields in the order of COLUMNS. One bad row and nothing is saved."""
+    before = path.read_text()
+    try:
+        done = []
+        for part in filter(None, (p.strip() for p in text.split(";"))):
+            f = [v.strip() for v in part.split(",")]
+            if len(f) not in (8, 9):
+                raise ValueError(f"expected 8 or 9 values, got {len(f)}: {part[:80]}")
+            done.append(add_listing(f[0], f[1], *map(float, f[2:8]), float(f[8]) if len(f) == 9 and f[8] else None, path=path))
+        if not done:
+            raise ValueError("no listings given")
+        return done
+    except Exception:
+        path.write_text(before)
+        raise
 
 
 def build_base(csv) -> str:
