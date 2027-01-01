@@ -44,6 +44,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: web }
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Is the live page up?
         run: curl -fsS --retry 6 --retry-delay 10 --retry-all-errors "${{ steps.deploy.outputs.page_url }}" | grep -q "IPO pricing desk"
